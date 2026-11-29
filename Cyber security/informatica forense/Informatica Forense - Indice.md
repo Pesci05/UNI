@@ -16,15 +16,15 @@
 
 ## 📚 Slide del Corso (7 PDF)
 
-| Codice | File | Note tematiche collegate |
-|--------|------|--------------------------|
-| **L1_1** | `Attori e accertamento nella procedura penale.pdf` | [[01_Procedura_Penale_Attori]] |
-| **L1_2** | `Attori e accertamenti nella procedura civile.pdf` | [[02_Procedura_Civile_Attori]] |
-| **L2_1** | `Elementi, ruolo e prospettive dell'Informatica forense.pdf` | [[03_Principi_Informatica_Forense]] |
-| **L2_2** | `Attendibilità del dato informatico.pdf` | [[04_Attendibilita_Prova_Digitale]] |
-| **L2_3** | `L'approccio metodologico nell'informatica forense.pdf` | [[05_Metodologia_Forense_NIST_ISO]] |
-| **L2_4** | `ISO 27037.pdf` | [[06_ISO_27037]] |
-| **L3_1** | `Raccolta, trasporto, acquisizione e conservazione.pdf` | [[07_Acquisizione_Conservazione]], [[08_Mobile_Forensics_Smartphone]] |
+| Codice   | File                                                         | Note tematiche collegate                                              |
+| -------- | ------------------------------------------------------------ | --------------------------------------------------------------------- |
+| **L1_1** | `Attori e accertamento nella procedura penale.pdf`           | [[01_Procedura_Penale_Attori]]                                        |
+| **L1_2** | `Attori e accertamenti nella procedura civile.pdf`           | [[02_Procedura_Civile_Attori]]                                        |
+| **L2_1** | `Elementi, ruolo e prospettive dell'Informatica forense.pdf` | [[03_Principi_Informatica_Forense]]                                   |
+| **L2_2** | `Attendibilità del dato informatico.pdf`                     | [[04_Attendibilita_Prova_Digitale]]                                   |
+| **L2_3** | `L'approccio metodologico nell'informatica forense.pdf`      | [[05_Metodologia_Forense_NIST_ISO]]                                   |
+| **L2_4** | `ISO 27037.pdf`                                              | [[06_ISO_27037]]                                                      |
+| **L3_1** | `Raccolta, trasporto, acquisizione e conservazione.pdf`      | [[07_Acquisizione_Conservazione]], [[08_Mobile_Forensics_Smartphone]] |
 
 ---
 
