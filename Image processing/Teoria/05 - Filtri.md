@@ -3,6 +3,8 @@
 > **Slide:** [[05_Filtri.pdf]]
 > **Indice:** [[IMAGE PROCESSING]]
 
+## Schema concettuale
+
 Un filtro spaziale utilizza (anche) il valore dei pixel circostanti, selezionati tramite una finestra dell'immagine centrata sul pixel corrente.
 ![[Pasted image 20261001112916.png]]
 
