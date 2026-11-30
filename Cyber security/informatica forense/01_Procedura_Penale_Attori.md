@@ -133,8 +133,65 @@ Si manifesta in:
 	- Punto di partenza: notitia criminis
 	- indagini della PG delegata dal PM
 	- Sulla base delle risultanze delle indagini il PM può:
-		1. A
-- **Fase II**
+		1. Avanzare richiesta di **archiviazione**
+			- La parte offesa può **fare opposizione**, facendo notere lacune investigative, inquesto caso il ruolo di **consulente tecnico è fondamentale**.
+			- In questo caso il G.I.P. può:
+				- Emettere ordinanza di archiviazione
+				- Disporre che il PM prosegua le indagini
+				- Obbligare il PM a formulare l'imputazione
+		2. Presentare richiesta/disporre direttamente **rinvio a giudizio** (esercizio azione penale) 
+			- Si celebra direttamente il prcesso
+			- O si celebra l'udienza preliminare ove prevista
+- **Fase II** (Udienza preliminare)
+	Nel corso dell'**udienza preliminare**, il **GUP** emette:
+	- Sentenza di **non luogo a procedere**
+	- Decreto che **dispone il giudizio**
+	Alcune funzioni dell'udienza preliminare:
+	- Costruire un filtro di vaglio positivo sulla sostenibilità dell'accusa in giudizio e sulle necessità di un processo
+	- Consentire la costituzione delle parti processuali eventuali
+	- Formare il fascicolo di dibattimento
+- **Fase III** (Processo)
+	Esercizio della potestà statale tremite l'azione penale
+	Dopo l'udienza preliminare, o in sua mancanza:
+	- Atti preliminare al dibattimento
+	- Adozioni atti urgenti
+	- Decisioi su istanze probatorie sulle parti
+	- Eventuale proscioglimento anticipato dell'imputato
+- **Fase IV** (Giudizio)
+	Formazione delle prove e decisione.
+	- **Dibattimento**
+		- Atti introduttivi al dibattimento
+		- Apertura del dibattimento: **istruttoria dibattimentale**
+		- **Discussione**
+	- **Rlevanza dell'istruttoria dibattimentale**
+		- Formazione, in contraddittorio, degli elementi necessari ai fini della decisione (prove): è il cuore del giudizio 
+		- “Ingresso” nel giudizio di ulteriori prove: art. 507 c.p.p 
+
+## Le prove
+Sono **strumenti conoscitivi** del giudice sui fatti accaduti e sulle persone coinvolte, servono a **dimostrare** l'accadimento/non accadimento di un fatto ed a **fondare la decisione del giudice**.
+
+Si ditinguono in:
+- **Mezzi di prova**
+	- **Documenti** $\to$ rappresentazione di fatti/comportamenti compiuti e/o descritti da privati, tecnici o PA.
+	- **Testimonianze** $\to$ dichiarazione su fatti vissuti o compiuti direttamente (diretta), o appresi da altri (indiretta o de relato)
+	- **Esame/Controesame parti processuali** $\to$ dichiarazione su domande proposte dal proprio difensore/PM(esame), ovvero da un altro (controesame), a sostegno/confutazione dei reati contestati dall'imputato
+	- **Confronto** $\to$ verifica tra dichiarazione contrastanti su fatti importanti
+	- **Ricognizione** $\to$ riconoscrimento di una persona
+	- **Esperimento** $\to$ riproduzione di un fatto per verificare se e come è potuto accedere
+	- **Perizia** $\to$ dichiarazione tecnica resa da un esperto con cognizioni tecniche o scientifiche.
 	
-- **Fase III**
-- **Fase IV**
+	_Esame e controesame_: riguarda i periti delle parti ed il consulente del Giudice, al fine di far risaltare gli elementi tecnici a sostegno della tesi accusatoria/difensiva.
+	_Esperimento_: di solito riguarda altri settori, è crescente il ricorso ad esperimenti nel settore informatico, specie quando occorre "ripristinare" un ambiente informatico, vera e propria _scena criminis_, risalente nel tempo.
+- **Mezzi di ricerca della prova** : strumenti per ottenere mezzi di prova.
+	Questi strumenti vengono disposti dal PM, delegando alla PG, o il giudice(GIP).
+	Questi mezzi possono essere:
+	- **Ispezione**
+		
+	- **Perquisizione**
+	- **Sequestro**
+	- **Interecttazioni telefoniche**
+	
+>[!note] Possono essereci mezzi di prova senza mezzi di ricerca della prova, ma **non il contrario**.
+>
+
+
