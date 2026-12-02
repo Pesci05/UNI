@@ -74,7 +74,7 @@ verso tutte le parti del processo
 # Il procedimento penale
 Successione di **atti e/o comportamenti** che da un evento(notizia di reato) giungono ad una decisione(giudizio).
 
-**Notitia crminis**: denuncia, querela, referto
+**Notitia criminis**: denuncia, querela, referto
 - Prospettazione all’Autorità Giudiziaria di uno o più fatti (o del tentativo di commetterli) che possono avere rilevanza penale
 È formata da 4 fasi:
 - **Indagini preliminari**
@@ -94,11 +94,11 @@ Successione di **atti e/o comportamenti** che da un evento(notizia di reato) giu
 - **Dibattimento**
 	Fase del procedimento e del processo penale riferita all'attività istruttoria, (cuore del processo penale)
 
-Il **porcesso** e il **procedimento** penale non sono la stessa cosa, acnhe se spesso vengono utilizzati come sinonimi.
+Il **processo** e il **procedimento** penale non sono la stessa cosa, anche se spesso vengono utilizzati come sinonimi.
 
 - Il **procedimento** è **indefettibile**
 - Il **processo** è **eventuale**
-	Non c'è mai un processo senza procediento
+	Non c'è mai un processo senza procedimento
 - Il procedimento **contiene** il processo
 - Può esserci un **procedimento senza processo**
 	Quando il PM non esercita azione penale
@@ -123,7 +123,7 @@ Si manifesta in:
 - **Rilevanza** della notitia criminis per consulente/perito:
 	- Descrizione analitica del fatto e delle sue circostanze
 	- Dedizione tecniche a sostegno del fatto segnalato
-	- Indirizza le indagini prliminari
+	- Indirizza le indagini preliminari
 	- Utili ai fini della strategia difensiva/tesi accusatoria
 
 ## Le fasi
@@ -134,13 +134,13 @@ Si manifesta in:
 	- indagini della PG delegata dal PM
 	- Sulla base delle risultanze delle indagini il PM può:
 		1. Avanzare richiesta di **archiviazione**
-			- La parte offesa può **fare opposizione**, facendo notere lacune investigative, inquesto caso il ruolo di **consulente tecnico è fondamentale**.
+			- La parte offesa può **fare opposizione**, facendo notare lacune investigative; in questo caso il ruolo di **consulente tecnico è fondamentale**.
 			- In questo caso il G.I.P. può:
 				- Emettere ordinanza di archiviazione
 				- Disporre che il PM prosegua le indagini
 				- Obbligare il PM a formulare l'imputazione
 		2. Presentare richiesta/disporre direttamente **rinvio a giudizio** (esercizio azione penale) 
-			- Si celebra direttamente il prcesso
+			- Si celebra direttamente il processo
 			- O si celebra l'udienza preliminare ove prevista
 - **Fase II** (Udienza preliminare)
 	Nel corso dell'**udienza preliminare**, il **GUP** emette:
@@ -151,11 +151,11 @@ Si manifesta in:
 	- Consentire la costituzione delle parti processuali eventuali
 	- Formare il fascicolo di dibattimento
 - **Fase III** (Processo)
-	Esercizio della potestà statale tremite l'azione penale
+	Esercizio della potestà statale tramite l'azione penale
 	Dopo l'udienza preliminare, o in sua mancanza:
-	- Atti preliminare al dibattimento
-	- Adozioni atti urgenti
-	- Decisioi su istanze probatorie sulle parti
+	- Atti preliminari al dibattimento
+	- Adozione atti urgenti
+	- Decisioni su istanze probatorie delle parti
 	- Eventuale proscioglimento anticipato dell'imputato
 - **Fase IV** (Giudizio)
 	Formazione delle prove e decisione.
@@ -163,21 +163,21 @@ Si manifesta in:
 		- Atti introduttivi al dibattimento
 		- Apertura del dibattimento: **istruttoria dibattimentale**
 		- **Discussione**
-	- **Rlevanza dell'istruttoria dibattimentale**
+	- **Rilevanza dell'istruttoria dibattimentale**
 		- Formazione, in contraddittorio, degli elementi necessari ai fini della decisione (prove): è il cuore del giudizio 
 		- “Ingresso” nel giudizio di ulteriori prove: art. 507 c.p.p 
 
 ## Le prove
 Sono **strumenti conoscitivi** del giudice sui fatti accaduti e sulle persone coinvolte, servono a **dimostrare** l'accadimento/non accadimento di un fatto ed a **fondare la decisione del giudice**.
 
-Si ditinguono in:
+Si distinguono in:
 - **Mezzi di prova**
 	- **Documenti** $\to$ rappresentazione di fatti/comportamenti compiuti e/o descritti da privati, tecnici o PA.
 	- **Testimonianze** $\to$ dichiarazione su fatti vissuti o compiuti direttamente (diretta), o appresi da altri (indiretta o de relato)
 	- **Esame/Controesame parti processuali** $\to$ dichiarazione su domande proposte dal proprio difensore/PM(esame), ovvero da un altro (controesame), a sostegno/confutazione dei reati contestati dall'imputato
 	- **Confronto** $\to$ verifica tra dichiarazione contrastanti su fatti importanti
-	- **Ricognizione** $\to$ riconoscrimento di una persona
-	- **Esperimento** $\to$ riproduzione di un fatto per verificare se e come è potuto accedere
+	- **Ricognizione** $\to$ riconoscimento di una persona
+	- **Esperimento** $\to$ riproduzione di un fatto per verificare se e come è potuto accadere
 	- **Perizia** $\to$ dichiarazione tecnica resa da un esperto con cognizioni tecniche o scientifiche.
 	
 	_Esame e controesame_: riguarda i periti delle parti ed il consulente del Giudice, al fine di far risaltare gli elementi tecnici a sostegno della tesi accusatoria/difensiva.
@@ -191,8 +191,8 @@ Si ditinguono in:
 		Ricerca di eventuale corpo di reato, o delle cose al medesimo pertinenti, riguardano un individuo o un luogo.
 	- **Sequestro**
 		Acquisizione coatta di corpo reato a al medesimo pertinenti.
-	- **Interecttazioni telefoniche**
-	Questi mezzzi sono attività per-processuali, volte all'acquisizione diretta o indiretta della prova, ossia al reperimento del diretto mezzo di prova o, indirettamente, dalle sue fonti.
+	- **Intercettazioni telefoniche**
+	Questi mezzi sono attività pre-processuali, volte all'acquisizione diretta o indiretta della prova, ossia al reperimento del diretto mezzo di prova o, indirettamente, dalle sue fonti.
 	**La ricerca preliminare delle fonti**:
 	- **Individuano/assicurano**: al procedimento non prove, ma fonti di prova.
 	- **Attività** cd. a sorpresa, per esse non è ammissibile una preventiva dialettica delle parti dinnanzi al giudice e non sono ma ripetibili
@@ -232,7 +232,7 @@ L'ispezione nel campo dell'informatica viene introdotta con la **L. 18 marzo 200
 	5. Mantenere la **massima imparzialità** nell'agire tecnico
 
 #### Modalità operative: *dead* e *live* (art. 247, comma 1-bis c.p.p.)
-- **Operazioni di tipo dead (dispositivi rinvenuti in modalità *off*):
+- **Operazioni di tipo *dead*** (dispositivi rinvenuti in modalità *off*):
 	- Nel caso di computer spento, gli inquirenti, qualora lo ritengano necessario, possono esaminarne preliminarmente il contenuto ed eventualmente procedere al sequestro dell'intero hard-disk o di alcune parti secondo le procedure previste.
 	- Il rischio di alterabilità dei dati presenti è più basso rispetto al caso opposto, sempreché in via preliminare siano adottate le cautele previste dalle *best practices*.
 - **Operazioni di tipo *live*** (dispositivi rinvenuti in modalità *on*):
