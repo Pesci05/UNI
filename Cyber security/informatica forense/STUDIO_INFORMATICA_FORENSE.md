@@ -36,11 +36,11 @@
 ## ✅ Argomenti **già coperti** nella nota (da rivedere/approfondire con slide)
 
 ### 1. Procedura Penale – Attori e Ruoli
-- [ ] PM: *dominus* indagini, archiviazione/rinvio a giudizio, imputazione
-- [ ] Giudice: GIP (misure cautelari), GUP (udienza preliminare), Dibattimento
-- [ ] Imputato: indagato → imputato, diritti (difensore, dichiarazioni spontanee, esame/controesame, silenzio, assenza)
-- [ ] Difensore: fiducia/uffici, obbligatorietà
-- [ ] Ausiliari: Perito (giudice) vs CTP (parti)
+- [x] PM: *dominus* indagini, archiviazione/rinvio a giudizio, imputazione
+- [x] Giudice: GIP (misure cautelari), GUP (udienza preliminare), Dibattimento
+- [x] Imputato: indagato → imputato, diritti (difensore, dichiarazioni spontanee, esame/controesame, silenzio, assenza)
+- [x] Difensore: fiducia/uffici, obbligatorietà
+- [x] Ausiliari: Perito (giudice) vs CTP (parti)
 
 ### 2. Smartphone – Crittografia e Stati
 - [ ] FDE (Full Disk Encryption) – chiave unica volume
