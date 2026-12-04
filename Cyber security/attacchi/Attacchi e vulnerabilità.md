@@ -587,6 +587,27 @@ Per impedire l'esecuzione di shell o programmi con pieni poteri di `root`:
 - **Linguaggi di scripting dinamici**: i bit SETUID/SETGID sugli script vengono ignorati (bisognerebbe rendere SETUID `root` l'interprete stesso, pratica estremamente pericolosa).
 
 
+# Contromisure ad attacchi di tipo stack-overflow
+Le **contromisure** che sono implementate a **livello di sistema** sono:
+- **Address space layout randomization**
+- **Control-flow Enforcement technology**
 
-
+**Contromisure a livello binario**:
+- Non executable stack(NX)
+	Toglie i permessi di esecuzione, a tutto quello che viene inettato all'interno dello stack, però a quasta soluzione esiste un **bypass**, sono tecniche di evasione che al 
+- Position-Indipendent Executable
+	Eseguibili a prescindre dalla loro posizione in memoria, 
+	**Efficace contro ROP**
+	Anche in questa soluzione il bypass è possibile, 
+- Stack canaries
+	Permette di monitorare i buffer overlow
+- FORTIFY_SOURCE
+	Macro di compilazione per sopperire alle mancanze del programmatore
+- Relocatable Read-Only
+	Si basa sulle tabelle:
+	- Global offset Table
+	- (PLT)
+	Unprogramma quando deve caricare un libreria non lo fa **completamente**, ma la carica in modalità **lazy binding**, cioè carica solo le funzioni che vengono chiamate all'iterno del programma.
+	
+- 
 
