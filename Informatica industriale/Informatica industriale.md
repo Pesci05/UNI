@@ -1,42 +1,88 @@
-# INFORMATICA INDUSTRIALE — Indice
+---
+title: Informatica Industriale - Indice di Studio
+tags:
+  - informatica-industriale
+  - indice
+  - studio
+aliases:
+  - Informatica Industriale
+  - Indice Informatica Industriale
+---
 
-> **Corso:** Informatica Industriale 2026 — UNIMORE  
-> **Materiale e Appunti Lab:** [[LAB_MATERIAL]] · [[Posix]]
+# Informatica Industriale — Indice di Studio
+
+> [!info] Come usare questo indice
+> Questa nota organizza gli argomenti del corso di Informatica Industriale 2026.
+> Per ogni modulo trovi:
+> - **Checkbox** (`- [ ]`) per tracciare l'avanzamento dello studio
+> - **Slide**: collegamento alla dispensa teorica in PDF
+> - **Lab**: collegamento al materiale pratico o note POSIX
+> - **Argomenti chiave**: i concetti principali trattati nel modulo
 
 ---
 
-## Argomenti del corso
+## 1. Fondamenti e Software Embedded
 
-| # | Argomento | Slide | Collegamenti Lab |
-|---|---|---|---|
-| 01 | [[Automi e macchine a stati finiti]] | [[02 - Automata and machines.pdf]] | [[Lab_Arduino.pdf]] |
-| 02 | [[Ingegneria software embedded]] | [[04 - Engineering embedded software.pdf]] | [[Lab_Cpp.pdf]], [[Lab_STM.pdf]] |
-| 03 | [[PLC e automazione industriale]] | [[05 - Programmable logic controllers.pdf]], [[06 - PLC programming.pdf]] | [[Lab_Codesys.pdf]] |
-| 04 | [[Programmazione parallela]] | [[07 - Parallel programming.pdf]] | [[Lab_RaspberryPi.pdf]] |
-| 05 | [[GPGPU e calcolo su GPU]] | [[07 - Parallel programming.pdf]] | — |
-| 06 | [[Concorrenza e sincronizzazione]] | [[08 - Concurrency.pdf]] | [[Posix]], [[Lab_PThreads.pdf]] |
+- [ ] **Automi e macchine a stati finiti**
+  - Slide: [[02 - Automata and machines.pdf]]
+  - Lab: [[Lab_Arduino.pdf]]
+  - Argomenti chiave: Macchine a stati finiti (automi), processi sincroni (polling/busy-wait) vs asincroni (`yield`, `sleep`).
 
----
-
-## Mappa rapida dei contenuti
-
-- **Fondamenti e Software Embedded:** [[Automi e macchine a stati finiti]] $\rightarrow$ [[Ingegneria software embedded]]
-- **Automazione Industriale:** [[PLC e automazione industriale]] $\rightarrow$ [[Lab_Codesys.pdf]]
-- **Calcolo Parallelo e Architetture:** [[Programmazione parallela]] $\rightarrow$ [[GPGPU e calcolo su GPU]]
-- **Concorrenza e Sistemi POSIX:** [[Concorrenza e sincronizzazione]] $\rightarrow$ [[Posix]]
+- [ ] **Ingegneria software embedded**
+  - Slide: [[04 - Engineering embedded software.pdf]]
+  - Lab: [[Lab_Cpp.pdf]], [[Lab_STM.pdf]]
+  - Argomenti chiave: Principi SOLID per embedded (SRP, ISP, DIP), Design Patterns, State Pattern per FSM e architettura HAL (Proxy + Adapter).
 
 ---
 
-## 📅 Piano di Studio in 7 Giorni
+## 2. Automazione Industriale
 
-Un percorso strutturato giorno per giorno per coprire tutta la teoria del corso e collegarla con la pratica di laboratorio ([[LAB_MATERIAL]] e [[Posix]]):
+- [ ] **PLC e automazione industriale**
+  - Slide: [[05 - Programmable logic controllers.pdf]], [[06 - PLC programming.pdf]]
+  - Lab: [[Lab_Codesys.pdf]]
+  - Argomenti chiave: Architettura hardware PLC (no-OS, determinismo), differenze con MCU/MPU, sistema I/O, attuatori e alimentazione sourcing/sinking.
 
-| Giorno | Argomento Principale | Obiettivi e Contenuti |
-|:---:|---|---|
-| **Giorno 1** | [[Automi e macchine a stati finiti]] | Macchine a stati finiti (automi), processi sincroni (polling/busy-wait) vs asincroni (`yield`, `sleep`). |
-| **Giorno 2** | [[Ingegneria software embedded]] | Principi SOLID per embedded (SRP, ISP, DIP), Design Patterns, State Pattern per FSM e architettura HAL (Proxy + Adapter). |
-| **Giorno 3** | [[PLC e automazione industriale]] | Architettura hardware PLC (no-OS, determinismo), differenze con MCU/MPU, sistema I/O, attuatori e alimentazione sourcing/sinking. |
-| **Giorno 4** | [[Programmazione parallela]] | Parallel vs distributed computing, speed-up vs scale-up, leggi di Moore/Dennard, legge di Amdahl, modelli di threading e partitioning. |
-| **Giorno 5** | [[GPGPU e calcolo su GPU]] | Da grafica (OpenGL) a calcolo generico, confronto CPU vs GPU, pipeline GPU, Streaming Multiprocessor (SM), limiti SIMT e framework (CUDA, HIP, SYCL, Metal). |
-| **Giorno 6** | [[Concorrenza e sincronizzazione]] | Concorrenza competitiva vs cooperativa, Message Passing (`send`/`receive`, RPC), memoria condivisa, atomicità, critical section, mutex e semafori. |
-| **Giorno 7** | [[Concorrenza e sincronizzazione]] *(Approfondimento & Lab)* | Pattern Producer/Consumer, deadlock e prevenzione, e applicazione pratica con [[Posix]] (PThreads in [[Lab_PThreads.pdf]]). |
+---
+
+## 3. Calcolo Parallelo e Architetture
+
+- [ ] **Programmazione parallela**
+  - Slide: [[07 - Parallel programming.pdf]]
+  - Lab: [[Lab_RaspberryPi.pdf]]
+  - Argomenti chiave: Parallel vs distributed computing, speed-up vs scale-up, leggi di Moore/Dennard, legge di Amdahl, modelli di threading e partitioning.
+
+- [ ] **GPGPU e calcolo su GPU**
+  - Slide: [[07 - Parallel programming.pdf]]
+  - Lab: —
+  - Argomenti chiave: Da grafica (OpenGL) a calcolo generico, confronto CPU vs GPU, pipeline GPU, Streaming Multiprocessor (SM), limiti SIMT e framework (CUDA, HIP, SYCL, Metal).
+
+---
+
+## 4. Concorrenza e Sistemi POSIX
+
+- [ ] **Concorrenza e sincronizzazione**
+  - Slide: [[08 - Concurrency.pdf]]
+  - Lab: [[Posix]], [[Lab_PThreads.pdf]]
+  - Argomenti chiave: Concorrenza competitiva vs cooperativa, Message Passing (`send`/`receive`, RPC), memoria condivisa, atomicità, critical section, mutex e semafori, pattern Producer/Consumer, deadlock.
+
+---
+
+## 📅 Piano di Studio (7 Giorni)
+
+> [!tip] Obiettivo del piano
+> Un percorso strutturato giorno per giorno per coprire tutta la teoria del corso e collegarla con la pratica di laboratorio ([[LAB_MATERIAL]] e [[Posix]]).
+
+- [ ] **Giorno 1 — FSM e Fondamenti**: [[Automi e macchine a stati finiti]]
+- [ ] **Giorno 2 — Software Engineering**: [[Ingegneria software embedded]]
+- [ ] **Giorno 3 — Automazione e PLC**: [[PLC e automazione industriale]]
+- [ ] **Giorno 4 — Parallelismo**: [[Programmazione parallela]]
+- [ ] **Giorno 5 — GPU Computing**: [[GPGPU e calcolo su GPU]]
+- [ ] **Giorno 6 — Concorrenza Base**: [[Concorrenza e sincronizzazione]] (Teoria e primitive)
+- [ ] **Giorno 7 — Concorrenza Avanzata e POSIX**: [[Concorrenza e sincronizzazione]] + [[Posix]]
+
+---
+
+## Note e Materiale Correlato
+
+- **Materiale Lab Generale:** [[LAB_MATERIAL]]
+- **Standard POSIX:** [[Posix]]
