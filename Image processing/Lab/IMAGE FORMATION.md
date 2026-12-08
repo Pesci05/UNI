@@ -613,8 +613,13 @@ kernel = cv2.getStructuringElement(cv2.MORPH_RECT, (3, 3))
 # Looking for Objects
 
 ## Labeling
+Il **labeling** è un’operazione dove si assegna ad ogni pixel un’**etichetta**, ogni etichetta identifica l’oggetto a cui il pixel appartiene, questa operazione può essere utilizzata per:
+- **Componenti collegati** → utilizzato soprattutto per immagini binarie
+- **Segmentation** → termine utilizzato soprattutto per le immagini RGB
+
 Input: immagine binaria $\rightarrow$ Output: immagine con **etichetta** per ogni pixel. Alternativa a *findContours* (che dà più info).
 
+Molto spesso 
 ### Intorno di un pixel *foreground*
 $$
 N_{4} = \{(x-1,y),(x+1,y),(x,y-1),(x,y+1)\} \\

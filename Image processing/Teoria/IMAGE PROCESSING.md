@@ -24,17 +24,17 @@ aliases:
 ## 1. Fondamenti e Strumenti
 
 - [ ] **Introduzione**
-  - Slide: [[01_Introduzione.pdf]]
+  - Slide: [[01 - Introduzione]]
   - Lab: [[IMAGE FORMATION]]
   - Argomenti chiave: Concetti base, immagini multidimensionali, tipi di output, obiettivi del processing.
 
 - [ ] **Immagini Digitali**
-  - Slide: [[02_Immagini_Digitali.pdf]]
+  - Slide: [[02 - Immagini Digitali]]
   - Lab: [[IMAGE FORMATION#Da immagine continua a digitale]]
   - Argomenti chiave: Spettro EM, visione umana, campionamento spaziale/temporale, quantizzazione.
 
 - [ ] **Introduzione a NumPy**
-  - Slide: [[07_Introduzione_Numpy.pdf]]
+  - Slide: [[07 - Introduzione a NumPy]]
   - Lab: [[IMAGE FORMATION#OpenCV: frame come array NumPy]]
   - Argomenti chiave: Array, slicing, indicizzazione, viste vs copie, performance in OpenCV.
 
@@ -43,27 +43,27 @@ aliases:
 ## 2. Elaborazione nel Dominio Spaziale
 
 - [ ] **Istogrammi**
-  - Slide: [[03_Istogrammi.pdf]]
+  - Slide: [[03 - Istogrammi]]
   - Lab: [[IMAGE FORMATION#Esposizione vs Gain (a parità di luminosità finale)]]
   - Argomenti chiave: Luminosità, contrasto, binning, istogrammi a colori.
 
 - [ ] **Operatori Puntuali**
-  - Slide: [[04_Operatori puntuali.pdf]]
+  - Slide: [[04 - Operatori Puntuali]]
   - Lab: [[IMAGE FORMATION#Tipi di Threshold]]
   - Argomenti chiave: Operatori omogenei, thresholding, clamping, equalizzazione istogrammi.
 
 - [ ] **Filtri**
-  - Slide: [[05_Filtri.pdf]]
+  - Slide: [[05 - Filtri]]
   - Lab: [[IMAGE FORMATION#CANNY edge detector: Pipeline]]
   - Argomenti chiave: Filtri lineari, convoluzione, kernel, padding, filtro gaussiano.
 
 - [ ] **Rumore e Filtri Non Lineari**
-  - Slide: [[06_Rumore e filtri non lineari.pdf]]
+  - Slide: [[06 - Rumore e Filtri Non Lineari]]
   - Lab: [[IMAGE FORMATION#Sorgenti di rumore]]
   - Argomenti chiave: Tipi di rumore (Salt & Pepper, Gaussiano, etc.), image restoration, filtri mediani/min/max.
 
 - [ ] **Edge Detection**
-  - Slide: [[08_Edge detection.pdf]]
+  - Slide: [[08 - Edge Detection]]
   - Lab: [[IMAGE FORMATION#Edges to countours]], [[IMAGE FORMATION#CANNY edge detector: Pipeline]]
   - Argomenti chiave: Derivate, gradiente, Sobel, pipeline di Canny (NMS, doppia soglia, isteresi).
 
@@ -72,16 +72,16 @@ aliases:
 ## 3. Colore, Complessità e Frequenze
 
 - [ ] **Il Colore**
-  - Slide: [[09_Colore.pdf]]
+  - Slide: [[09 - Il Colore]]
   - Lab: [[IMAGE FORMATION#Selezione spettrale (Spectral selection)]]
   - Argomenti chiave: Fisica colore, teoria tristimolo, scala grigi, spazi colore (RGB, HSV, CIELAB).
 
 - [ ] **Complessità Computazionale**
-  - Slide: [[10_Introduzione_complessita_computazionale.pdf]]
+  - Slide: [[10 - Complessità Computazionale]]
   - Argomenti chiave: Analisi prestazioni, notazione Big O.
 
 - [ ] **Trasformata di Fourier**
-  - Slide: [[11_Trasformata di fourie_I.pdf]], [[12_Trasformata di Fourier - Parte II.pdf]]
+  - Slide: [[11 - Trasformata di Fourier]]
   - Argomenti chiave: Dominio frequenze, serie di Fourier, DFT 2D, teorema convoluzione, filtri (passa-basso/alto/notch).
 
 ---
@@ -91,14 +91,14 @@ aliases:
 > [!tip] Obiettivo del piano
 > Percorso strutturato per coprire teoria e pratica in [[IMAGE FORMATION]].
 
-- [ ] **Giorno 1-2**: Fondamenti ([[Introduzione]], [[Immagini Digitali]])
-- [ ] **Giorno 3**: Strumenti ([[Introduzione a NumPy]])
-- [ ] **Giorno 4-5**: Operazioni spaziali ([[Istogrammi]], [[Operatori Puntuali]])
-- [ ] **Giorno 6-7**: Filtri e Rumore ([[Filtri]], [[Rumore e Filtri Non Lineari]])
-- [ ] **Giorno 8-9**: Rilevamento bordi ([[Edge Detection]])
-- [ ] **Giorno 10-11**: Gestione colore ([[Il Colore]])
-- [ ] **Giorno 12**: Performance ([[Complessità Computazionale]])
-- [ ] **Giorno 13-14**: Frequenze e filtraggio ([[Trasformata di Fourier]])
+- [ ] **Giorno 1-2**: Fondamenti ([[01 - Introduzione|Introduzione]], [[02 - Immagini Digitali|Immagini Digitali]])
+- [ ] **Giorno 3**: Strumenti ([[07 - Introduzione a NumPy|Introduzione a NumPy]])
+- [ ] **Giorno 4-5**: Operazioni spaziali ([[03 - Istogrammi|Istogrammi]], [[04 - Operatori Puntuali|Operatori Puntuali]])
+- [ ] **Giorno 6-7**: Filtri e Rumore ([[05 - Filtri|Filtri]], [[06 - Rumore e Filtri Non Lineari|Rumore e Filtri Non Lineari]])
+- [ ] **Giorno 8-9**: Rilevamento bordi ([[08 - Edge Detection|Edge Detection]])
+- [ ] **Giorno 10-11**: Gestione colore ([[09 - Il Colore|Il Colore]])
+- [ ] **Giorno 12**: Performance ([[10 - Complessità Computazionale|Complessità Computazionale]])
+- [ ] **Giorno 13-14**: Frequenze e filtraggio ([[11 - Trasformata di Fourier|Trasformata di Fourier]])
 
 ---
 
