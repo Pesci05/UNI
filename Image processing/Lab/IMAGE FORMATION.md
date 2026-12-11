@@ -605,10 +605,6 @@ kernel = cv2.getStructuringElement(cv2.MORPH_RECT, (3, 3))
 
 >[!warning] **lo structuring element non è ancora l'operazione in sé**, ma definisce il **supporto** (la regione di pixel) degli elementi coinvolti nell'operazione morfologica (come erosione, dilazione, apertura o chiusura).
 
-
-
- 
-
 ---
 # Looking for Objects
 
@@ -749,6 +745,51 @@ Quando si cercano degli oggetti in un’immagine si deve affrontare anche il **r
 - Rumore che **nessun modello** può gestire
 
 ### Hough transform
+La trasformata di hough è un metodo per torvare forme come:
+- linee
+- cerchi
+- etc …
+In immagini che presentano rumore.
+
+Se si prende in esame una retta si deve avere come punti $(x_{i},y_{i})$, e di voler trovare una retta con forma:
+$$
+y = mx +c
+$$
+Considerando un solo punto dell’immagine avente per coordinate $(x_{k},y_{k})$, se questo punto appartiene ad una retta, la sua retta deve valere:
+$$
+y_{k} = mx_{k} + y_{k}
+$$
+O
+$$
+c = -x_{k}m + y_{k}
+$$
+
+Questa equazione descrive una retta nello **spazio dei aparametri**(m,c). Ad ogni equazione corrisponde una retta nello spazio di Hough.
+![[Pasted image 20261211182205.png]]
+Se i punti appartenenti ad una retta dell’immagine producono una retta nello spazio di Hough, questi n punti producono n rette, che se questi punti sono posti sulla stessa retta si **intersecano** nello stesso punto.
+
+In pratica viene effettuato in:
+1. Suddividere lo spazio di Hough in celle discrete
+2. Si inizializza a 0 un **accumulatore**, una matrice di voti
+3. Per ogni punto dell’immagine, si aggiunge un voto alle celle compatibili con quel punto
+4. Si cercano i picchi nell’accumulatore
+Questo procedimento permette di **trovare più rette** contemporaneamente, e **tollera occlusioni e frammentazioni**, i segmenti di una retta non devono essere perfettamente congiunti, possono essere coperti o addirittura separati l’uno dall’altro.
+
+Questa idea non si ferma soltanto alle rette, ma può essere esteso anche per le circonferenze.
+$$
+(x-x_{c})^2 + (y-y_{c})^2 = r^2
+$$
+Se assumiamo di sapere il raggio, si devono trovare soltanto 2 parametri $(x_{c},y_{c})$ cioè il centro.
+**Applicando** anche nel caso delle circonferenze o **spazio generatore di Hough**, essendo che sappiamo il raggio, possiamo generare n circonferenze per ogni punto che si trova nell’immagine, se questi punti sono posti su una circonferenza, queste si **intersecheranno** in un unico punto, che sarà il centro della circonferenze che stiamo cercando.
+
+Però se non sappiamo il raggio, i parametri da cercare diventano 3 $(x_{c},y_{c},r)$, questo significa che lo **spazio di Hough passa da un piano ad uno spazio 3D**.
+Il problema in questo caso è la **dimensionalità**, questo rende il lavoro molto più difficile essendo che l’**accumulatore** richiede **più memoria e calcolo**, inoltre, nello spazio più grande i **voti** possono diventare **radi e difficili da aggregare**.
+
+![[Pasted image 20261211184937.png]]
+
+## RANSAC
+
+
 
 ---
 ## 🔗 Link utili
