@@ -613,25 +613,43 @@ kernel = cv2.getStructuringElement(cv2.MORPH_RECT, (3, 3))
 # Looking for Objects
 
 ## Labeling
-Il **labeling** è un’operazione dove si assegna ad ogni pixel un’**etichetta**, ogni etichetta identifica l’oggetto a cui il pixel appartiene, questa operazione può essere utilizzata per:
-- **Componenti collegati** → utilizzato soprattutto per immagini binarie
-- **Segmentation** → termine utilizzato soprattutto per le immagini RGB
+Il **labeling** è un'operazione in cui si assegna ad ogni pixel un'**etichetta** (label) che identifica l'oggetto a cui il pixel appartiene. È noto anche come:
+- **Connected components** (*componenti connessi*) $\rightarrow$ utilizzato su **immagini binarie**.
+- **Segmentation** (*segmentazione*) $\rightarrow$ termine utilizzato più in generale per immagini **RGB / grayscale**.
 
-Input: immagine binaria $\rightarrow$ Output: immagine con **etichetta** per ogni pixel. Alternativa a *findContours* (che dà più info).
+Input: immagine binaria $\rightarrow$ Output: immagine con un'etichetta per ogni pixel. È un'alternativa a `cv2.findContours`.
 
-Molto spesso 
-### Intorno di un pixel *foreground*
+Molto spesso *contours* e *labels* rappresentano lo stesso problema e danno risultati equivalenti, **ma non sempre**. Le differenze principali che distinguono i contorni dal labeling sono:
+- **Codifica la topologia** (*foreground has holes*): con i contorni si ottiene una descrizione topologica dell'oggetto, distinguendo il **bordo esterno** dagli eventuali **buchi interni**; con il labeling si ottiene invece solo una maschera di pixel appartenenti allo stesso oggetto.
+- **Codifica la gerarchia** (*foreground inside foreground*): i contorni possono essere organizzati in una struttura ad albero (genitore-figlio), consentendo di sapere se un oggetto si trova **all'interno di un altro oggetto** e mantenendo traccia dell'annidamento.
+- **Possono essere approssimati per semplificare la forma**: un contorno è rappresentato come una sequenza ordinata di punti; applicando **algoritmi di approssimazione poligonale** si può ridurre il rumore lungo i bordi e semplificare la geometria dell'oggetto riducendo il numero di vertici.
+
+> [!note] In OpenCV queste funzionalità dei contorni sono controllate tramite gli argomenti `mode` e `method` di `cv2.findContours`. Il labeling invece dice solo quali pixel appartengono a quale oggetto (è possibile passare dalle label ai contorni, ma servono algoritmi aggiuntivi).
+
+## Connectivity
+Per un pixel di **foreground** alle coordinate $(x, y)$, definiamo due tipi di **vicinato** (*neighborhood* / intorno):
+
 $$
 N_{4} = \{(x-1,y),(x+1,y),(x,y-1),(x,y+1)\} \\
 N_{8} = N_{4} \cup \{(x-1,y-1),(x-1,y+1),(x+1,y-1),(x+1,y+1)\}
 $$
 
+![[Pasted image 20261209172843.png|268]]
+
+Nei due tipi di vicinato il risultato cambia:
+- Con **$N_4$** (4-connectivity), il contatto diagonale **non** connette due regioni $\rightarrow$ si ottengono **2 oggetti distinti**.
+- Con **$N_8$** (8-connectivity), il contatto diagonale **connette** le regioni $\rightarrow$ si riconosce **un solo oggetto**.
+
+Nessuna delle due convenzioni è universalmente corretta: dipende da cosa significa "adiacenza" nel problema specifico. La connettività riguarda sia i contorni che il labeling.
+
 ### Algoritmo (two-pass)
-1. **Scansione**: ispeziona vicini
-   - Nuova label se vicini senza label
-   - Riusa label se una sola presente
-   - Segna equivalenza temporanea se 2 label diverse
-2. **Risoluzione**: rimpiazza equivalenze con label unica
+1. **Scansione**: scansiona l'immagine binaria e ispeziona i vicini **già visitati**:
+   - Assegna una nuova label provvisoria se nessun vicino connesso ha già una label.
+   - Riusa la label del vicino se è presente una sola label.
+   - Registra un'**equivalenza** quando si incontrano label provvisorie diverse.
+2. **Risoluzione**: rimpiazza le label provvisorie equivalenti con un'unica label finale per ogni componente.
+
+*(Esistono algoritmi molto più efficienti che sfruttano la struttura a griglia del problema).*
 
 ```python
 count, labels, stats, centroids = cv2.connectedComponentsWithStats(
@@ -639,20 +657,100 @@ count, labels, stats, centroids = cv2.connectedComponentsWithStats(
 )
 ```
 
-- `labels[x,y]`: intero che **identifica ogni pixel**
-- `stats[i]`: LEFT, TOP, WIDTH, HEIGHT, AREA per label $i$
+- `labels[y, x]`: identificatore intero della componente per ogni pixel (`0` = background; `1, ..., count - 1` = oggetti di foreground).
+- `stats[i]`: `LEFT`, `TOP`, `WIDTH`, `HEIGHT`, `AREA` per la label $i$ (bounding box allineato agli assi, in pixel).
+- `centroids[i]`: coordinate $(x_i, y_i)$ del centroide nell'immagine (possono essere *float*).
 
-### Requisiti per label valida
-- **Area plausibile**
-- **Centroide** dentro regione ispezionata
+### Requisiti per una label valida (filtraggio distrattori)
+Dopo aver effettuato il *labeling* si possono usare `stats` e `centroids` per filtrare ed eliminare i distrattori. Ad esempio, per i tasselli di una *color checkerboard*, ci aspettiamo che ogni candidato abbia:
+- **Area plausibile** (né rumore troppo piccolo, né regioni troppo grandi).
+- **Centroide** all'interno della regione attesa.
+- **Rapporto d'aspetto** (*aspect ratio*) compatibile con la forma cercata (es. quadrato).
+- **Alto grado di riempimento** (*fill ratio*): l'area dell'oggetto deve occupare gran parte del suo bounding box, evitando forme sottili o frammentate.
 
-> Per risolvere problemi su immagini, usare **conoscenze a priori** sul problema.
+> [!tip] Quando la distanza tra telecamera e oggetto può variare, usare **misure relative** (es. rispetto alla dimensione del tabellone) anziché soglie fisse in pixel.
+
+## Priors: la risorsa più preziosa nell'Image Processing
+> Usare **conoscenze a priori** (*priors*) sul problema è ciò che fa la differenza tra un sistema che funziona nel mondo reale e una semplice demo.
+
+Se conosciamo caratteristiche dell'oggetto cercato, dobbiamo sfruttarle per ragionare sui dati:
+- **Forma** (cerchio, ellisse, quadrato, ecc.)
+- **Colore**
+- **Dimensione**
+- **Posizione**
+- **Numero** di oggetti attesi
+
+### Simple shape priors in OpenCV
+
+| Shape prior | Metodo OpenCV | Cosa restituisce | Tipo |
+| :--- | :--- | :--- | :--- |
+| **Rectangle** | `cv2.minAreaRect` | Bounding box orientato di area minima | Enclosing shape |
+| **Circle** | `cv2.minEnclosingCircle` | Centro + raggio del cerchio minimo che racchiude | Enclosing shape |
+| **Triangle** | `cv2.minEnclosingTriangle` | Triangolo di area minima che racchiude | Enclosing shape |
+| **Line** | `cv2.fitLine` | Direzione dominante della retta + un punto sulla retta | Fitted model |
+| **Ellipse** | `cv2.fitEllipse` | Centro, assi e orientamento approssimati | Fitted model |
+| **Convex polygon** | `cv2.convexHull` | Invilluppo convesso più piccolo della regione | Unknown enclosing shape |
+| **Simplified polygon** | `cv2.approxPolyDP` | Approssimazione poligonale del contorno | Unknown enclosing shape |
+
+> [!warning] Questa lista è raramente sufficiente da sola: forme complesse e rumore rompono ciascuno di questi metodi.
 
 ## Template Matching
-*(Sezione da completare)*
+Quando è impossibile descrivere l'oggetto con semplici *shape priors*, si usa una **rappresentazione diretta** dell'oggetto stesso, chiamata **template** ($T$, di dimensioni $w \times h$). In OpenCV si usa `cv2.matchTemplate` (applicabile sia a immagini **binarie** che **grayscale**).
+
+A differenza dei metodi precedenti, non si passa una singola regione ma l'**intera immagine / maschera**, e l'algoritmo restituisce una **score map** ($R$):
+
+$$
+R(x, y) = s(T, I(x, y))
+$$
+
+1. **Output ($R$)**: non è una rilevazione binaria (sì/no), ma una mappa di punteggi (simile a una mappa di calore).
+2. **Decisione**: per individuare l'oggetto serve comunque una **regola di decisione** (es. massimo globale o soglia). In presenza di strutture ripetute si avranno più picchi simili.
+3. **Funzioni di punteggio principali**:
+   - **Sum of Squared Differences (SSD)**: misura la *distanza* pixel per pixel; punteggi più **bassi** indicano una corrispondenza migliore.
+   - **Mean-subtracted Normalized Cross-Correlation (NCC)**: misura la *somiglianza* normalizzata rispetto alla luminosità media; punteggi più **alti** indicano una corrispondenza migliore.
+
+### Limiti del Template Matching
+Un **template raster fisso** assume che oggetto e template abbiano condizioni quasi identiche. Nel mondo reale fallisce a causa di:
+- **Scala e rotazione nel piano**: se l'oggetto si avvicina/allontana o ruota, i pixel non coincidono più.
+- **Punto di vista e deformazioni locali**: cambi di prospettiva o deformazioni alterano la geometria rispetto al template rigido.
+- **Visibilità e contesto di sfondo**: occlusioni parziali o cambi di sfondo alterano la correlazione (il template include anche lo sfondo intorno ai bordi).
+- **Illuminazione spaziale, risposta della telecamera e clipping**: variazioni di luce o saturazione (pixel bianchi/neri) modificano i valori di intensità.
+
+> [!note] Cercare su molti template ruotati e scalati aumenta drasticamente **costo computazionale, memoria, discretizzazione e falsi positivi**. Per scene complesse si passa a rappresentazioni su bordi/feature o a metodi di **fitting parametrico robusto** (*prossima lezione*).
+
+## Color Calibration (Lab Primer)
+Ogni telecamera acquisisce i colori in modo diverso a causa di: **luce ambientale**, **sensibilità spettrale del sensore**, **filtri** e **ISP custom** della telecamera.
+
+Usando una *color checkerboard* di riferimento (di cui conosciamo i colori veri), possiamo imparare una **trasformazione lineare** (matrice $3 \times 3$ $M$) che corregge i canali RGB:
+
+$$
+X \cdot M = Y
+$$
+
+dove:
+- $X \in \mathbb{R}^{N \times 3}$ contiene i colori RGB **misurati** delle $N$ patch (una per riga, convertiti in *float* in $[0, 1]$).
+- $Y \in \mathbb{R}^{N \times 3}$ contiene i colori **ground truth** di riferimento nello stesso ordine.
+- In questo modello semplice non c'è termine di offset (il nero mappa sul nero) e servono colori diversi per vincolare tutte e tre le direzioni dello spazio RGB.
+
+### Risoluzione ai minimi quadrati (Least Squares)
+Scegliamo $M$ per minimizzare la somma dei residui quadratici RGB. Invece di invertire esplicitamente $(X^T X)^{-1} X^T Y$ (operazione numericamente instabile), si usa il solver robusto di NumPy:
+
+```python
+matrix, _, rank, _ = np.linalg.lstsq(measured_rgb, reference_rgb, rcond=None)
+```
+
+> [!warning] Questa correzione è **empirica** e vale solo a parità di impostazioni della telecamera e illuminazione.
+## Con immagini rumorose
+Quando si cercano degli oggetti in un’immagine si deve affrontare anche il **rumore**, perè non esiste un solo tipo di rumore ma anche:
+- Rumore che i **[[IMAGE FORMATION#Simple shape priors in OpenCV|Simple shape priors in OpenCV]]** possono **gestire**
+- Rumore che i modelli possono gestire
+	- **Outliers**
+	- **Structured clutter**
+- Rumore che **nessun modello** può gestire
+
+### Hough transform
 
 ---
-
 ## 🔗 Link utili
 - [OpenCV Docs](https://docs.opencv.org/)
 - [v4l2-ctl man page](https://manpages.ubuntu.com/manpages/jammy/man1/v4l2-ctl.1.html)
