@@ -32,9 +32,9 @@ aliases:
   - Indice: [[Informatica industriale]]
   - Argomenti chiave: Automi e FSM, ingegneria software embedded (SOLID, HAL), PLC e automazione, programmazione parallela, GPGPU, concorrenza e sistemi POSIX.
 
-- [ ] **Informatica Forense**
-  - Indice: [[Informatica Forense - Indice]]
-  - Argomenti chiave: Procedura penale e civile, principi forensi, attendibilità della prova digitale, metodologia NIST/ISO, ISO/IEC 27037, acquisizione/conservazione, Mobile Forensics e relazione tecnica.
+- [ ] **Cyber Security**
+  - Indice: [[Cyber Security - Indice]]
+  - Argomenti chiave: Tecniche di difesa e crittografia, informatica forense (normative e procedure), analisi delle vulnerabilità, initial access e privilege escalation.
 
 ---
 
@@ -67,7 +67,7 @@ aliases:
 - [ ] **Modulo 2 — Informatica Industriale**: Seguire il piano in 7 giorni in [[Informatica industriale]]
 - [ ] **Modulo 3 — Fondamenti di Elettronica**: Seguire il piano in 10 giorni in [[Fondamenti di Elettronica]]
 - [ ] **Modulo 4 — Image Processing**: Seguire il piano in 14 giorni in [[IMAGE PROCESSING]]
-- [ ] **Modulo 5 — Informatica Forense**: Seguire il piano in 10 giorni in [[Informatica Forense - Indice]]
+- [ ] **Modulo 5 — Cyber Security**: Seguire il piano in [[Cyber Security - Indice]]
 - [ ] **Modulo 6 — Macchine e Sistemi Energetici**: Seguire il piano in 14 giorni in [[Macchine e Sistemi Energetici]]
 
 ---
