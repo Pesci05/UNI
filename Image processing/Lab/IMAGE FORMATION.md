@@ -788,7 +788,102 @@ Il problema in questo caso è la **dimensionalità**, questo rende il lavoro mol
 ![[Pasted image 20261211184937.png]]
 
 ## RANSAC
+Neormalmente i filtri di ricerca come quelli che abbiamo visto che utilizzano un finestra di grandezza R, **non si può distingure** i punti che fanno parte della forma che stiamo cercando(**inliers**), **da** quelli spazzatura (**outliers**).
 
+Però un metodo per sapere quali punti sono inliers e quali outliers, è quelo **RANSAC**, il quale **ipotizzando** un modello.
+
+Ransac non risponde a:
+- *Quali punti tra questi 10.000 sono inlier?*
+ma risponde a:
+- _Qual è il modello migliore tra una serie di ipotesi generate a caso?_
+
+### Funzionamento
+Prendendo in esame un sottoinsieme di punti finito, e applicare a questo insieme l’instanza del modello da cercare. all’interno dell’immagine.
+>[!info]
+>Es:
+>Per cercare una retta su un’immagine con milioni di punti, ne **bastano solo 2**(una retta è formata da soli 2 punti), punti + istanza di modello viene definita **ipotesi**.
+>Se i 2 punti che abbiamo preso per tracciare la retta, fanno esattamente parte della retta ipotesi questa è la retta che cercavamo.
+
+![[Pasted image 20261213173830.png]]
+
+Perché RANSAC è così amato nell'industria moderna? Perché potete fittare **qualsiasi cosa**:  
+Non siete legati a rette o cerchi. Vi basta definire tre funzioni:
+1. Come costruire un'ipotesi da 𝑠 punti;
+2. Come calcolare la distanza geometrica punto-ipotesi;
+3. Come fare il fit finale (OLS) sull'insieme di consenso.
+
+Nelle slide il professore cita modelli geometrici reali come:
+- 6 rette parallele;
+- Parabole parallele;
+- Rettangoli (2 rette parallele e 2 perpendicolari);
+- Il modello di una chiave inglese (_wrench model_, con 𝑠 =7: 2 punti per una retta, 1 per la retta parallela, 2 punti per ciascun cerchio).
+
+E conclude con una riflessione attualissima: oggi RANSAC si usa spessissimo **a valle di modelli di Deep Learning**. La rete neurale fornisce le predizioni grezze (punti chiave, bordi, feature) che sono inevitabilmente piene di rumore e falsi positivi; RANSAC prende quei dati "sporchi", cerca il consenso geometrico ed estrae il modello pulito e perfetto.
+### Limiti di RANSAC
+1. **Non gestisce istanze multiple in un colpo solo**:  
+    A differenza della Trasformata di Hough (che nell'accumulatore mostrava più picchi contemporaneamente), RANSAC trova **un solo modello alla volta** (quello con massimo consenso). Se avete 3 rette, dovete lanciare RANSAC per la prima, rimuovere i suoi inlier, e poi rieseguire RANSAC sui punti rimanenti (_Sequential RANSAC_).  
+    _Il problema?_ All'inizio, i punti delle altre due rette vengono visti come outlier della prima, abbassando drasticamente 𝑤 e aumentando le iterazioni necessarie.
+2. **La soglia di inlier è critica**:  
+    Se la soglia di distanza è troppo stretta, scartate inlier rumorosi; se è troppo larga, accettate outlier nel consenso.
+3. **Costo esponenziale con la dimensione del modello (𝑠)**:  
+    Se il modello richiede molti punti minimi (es. 𝑠 =7 o più), il termine 𝑤𝑠 crolla e il numero di iterazioni necessarie 𝑁 esplode.
+
+### In OpenCV
+
+```C++
+def fit_line_robust(points):
+    best_mask = None
+    best_inliers = 0
+    for _ in range(RANSAC_TRIALS):
+        sample = rng.choice(len(points), 2, replace=False)  # Sottoinsieme minimo (2 punti)
+        a, b, c = line_through(points[sample])              # Ipotesi
+        distances = abs(a*x + b*y + c) / sqrt(a*a + b*b)    # Distanza geometrica
+        inlier_mask = (distances <= threshold)              # Voto / Consenso
+        if inlier_mask.sum() > best_inliers:
+            best_inliers = inlier_mask.sum()
+            best_mask = inlier_mask
+            
+    # Raffinamento finale OLS solo sui sopravvissuti
+    line = cv2.fitLine(points[best_mask], ...)
+    return line, best_mask
+```
+
+### Algoritmo
+       ┌────────────────────────────────────────────────────────┐
+       │ 1. Campiona casualmente un sottoinsieme minimo di punti │
+       │    (es. 2 punti per una retta)                        │
+       └───────────────────────────┬────────────────────────────┘
+                                   │
+                                   ▼
+       ┌────────────────────────────────────────────────────────┐
+       │ 2. Calcola il modello analitico (la tua IPOTESI)       │
+       └───────────────────────────┬────────────────────────────┘
+                                   │
+                                   ▼
+       ┌────────────────────────────────────────────────────────┐
+       │ 3. Misura la distanza di TUTTI gli altri punti         │
+       │    rispetto a questa ipotesi                           │
+       └───────────────────────────┬────────────────────────────┘
+                                   │
+                                   ▼
+       ┌────────────────────────────────────────────────────────┐
+       │ 4. Conta il CONSENSO:                                  │
+       │    punti con distanza ≤ soglia sono INLIER.            │
+       │    punti con distanza > soglia sono OUTLIER.           │
+       └───────────────────────────┬────────────────────────────┘
+                                   │
+                                   ▼
+       ┌────────────────────────────────────────────────────────┐
+       │ 5. Se il consenso attuale è il più alto mai visto,     │
+       │    salvalo come "best model". Ripeti per N volte.      │
+       └───────────────────────────┬────────────────────────────┘
+                                   │
+                                   ▼
+       ┌────────────────────────────────────────────────────────┐
+       │ 6. Raffinamento finale:                                │
+       │    Prendi TUTTI gli inlier del modello migliore e fai  │
+       │    un OLS finale (es. cv2.fitLine).                    │
+       └────────────────────────────────────────────────────────┘
 
 
 ---

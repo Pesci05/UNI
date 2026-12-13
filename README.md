@@ -44,9 +44,10 @@ aliases:
   - Indice: [[Fondamenti di Elettronica]]
   - Argomenti chiave: Analisi dei circuiti, componenti passivi (R, C, L), diodi e transistor (BJT/MOSFET), amplificatori operazionali, elettronica digitale, sensori, microcontrollori, potenza e affidabilità.
 
-- [ ] **Image Processing (Teoria)**
-  - Indice: [[IMAGE PROCESSING]]
-  - Argomenti chiave: Immagini digitali, NumPy/OpenCV, istogrammi, operatori puntuali, filtri lineari e non lineari, edge detection (Sobel, Canny), colore, complessità computazionale e Trasformata di Fourier.
+- [ ] **Image Processing (Teoria & Laboratorio)**
+  - Indice Teoria: [[IMAGE PROCESSING]]
+  - Indice Laboratorio: [[IMAGE FORMATION - Indice di Studio]]
+  - Argomenti chiave: Immagini digitali, NumPy/OpenCV, istogrammi, operatori puntuali, filtri (Sobel, Canny, mediani), colore, Fourier, ottica geometrica, lenti e diaframma, sensori e UVC, labeling e robust fitting (Hough, RANSAC), calibrazione camera (Zhang) e omografie ($H$).
 
 ---
 
@@ -66,7 +67,8 @@ aliases:
 - [ ] **Modulo 1 — IIOT**: Seguire il piano in 14 giorni in [[IIOT]]
 - [ ] **Modulo 2 — Informatica Industriale**: Seguire il piano in 7 giorni in [[Informatica industriale]]
 - [ ] **Modulo 3 — Fondamenti di Elettronica**: Seguire il piano in 10 giorni in [[Fondamenti di Elettronica]]
-- [ ] **Modulo 4 — Image Processing**: Seguire il piano in 14 giorni in [[IMAGE PROCESSING]]
+- [ ] **Modulo 4 — Image Processing (Teoria)**: Seguire il piano in 14 giorni in [[IMAGE PROCESSING]]
+- [ ] **Modulo 4.1 — Image Processing (Laboratorio)**: Seguire il piano in 10 giorni in [[IMAGE FORMATION - Indice di Studio]]
 - [ ] **Modulo 5 — Cyber Security**: Seguire il piano in [[Cyber Security - Indice]]
 - [ ] **Modulo 6 — Macchine e Sistemi Energetici**: Seguire il piano in 14 giorni in [[Macchine e Sistemi Energetici]]
 
@@ -76,6 +78,6 @@ aliases:
 
 - **Mappa studio Forense:** [[STUDIO_INFORMATICA_FORENSE]]
 - **Struttura esame IoT:** [[Struttura esame di IOT]]
-- **Laboratorio Image Processing:** [[IMAGE FORMATION]]
+- **Laboratorio Image Processing:** [[IMAGE FORMATION - Indice di Studio]] (Dispensa: [[IMAGE FORMATION]])
 - **Laboratorio Elettronica:** [[LABORATORIO]]
 - **Materiale Lab Informatica Industriale:** [[LAB_MATERIAL]]
