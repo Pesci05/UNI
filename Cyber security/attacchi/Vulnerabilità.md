@@ -1,3 +1,6 @@
+> [!warning] Bozza storica
+> Questa nota contiene appunti non revisionati e duplicati. Per i contenuti controllati sulle slide, fai riferimento a [[05_Vulnerabilita_Software_e_Catalogazione]], [[06_Accesso_Iniziale_Malware_e_DoS]], [[07_Privilege_Escalation]], [[08_Vulnerabilita_Software_Comuni]] e [[09_Buffer_Overflow]].
+
 ## Metriche base
 - **Attack Vector**
 - **Attack Complexity**
@@ -5,7 +8,7 @@
 - **Privilege Required**
 - **User Interaction**
 Dalle metriche base si dividono altre 6 metriche dette **qualcosa** le quali sono:
-- **Confidentiality**(VS/SC): Impatto sulla confidenzialità delle informazioni gestote dal sistema (VC) e dai sistemi collegati (SC)
+- **Confidentiality** (VC/SC): impatto sulla confidenzialità del sistema vulnerabile (VC) e dei sistemi collegati (SC)
 - **Integrity**(VI/SI): Impatto siull'integrità delle informazioni gestite dal sistema (VI) e dai sistemi collegati (SI)
 - **Availability**(VA/SA): Impatto sulla disponibilità delle informazioni gestite dal sistema (VA) e dai sistemi collegati (SA)
 
@@ -19,8 +22,8 @@ Implementate da CVSS4
 # CVSSv4 
 Si basano su abbreviazioni che vengono create da delle **vector string**, le quali sono delle vulnerabilità sfruttabili dalla rete, con una complessità di attacco bassa, senza alcun requisito iniziale che richiede **priveligi elevati**, ma **nessuna iterazione dell'utente**, che ha **basso impatto sullla confidenzialità**, **integrità**, e **disponibilità del sistema**, ma nessun impatto su sottoinsiemi.
 
->Es: di una stringa: ==CVSS4.0/AV:N/AC:L/PR:H/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N==
->Questo stringa descrive una vulnerabilità di livello 5.1
+>Es.: `CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N`
+>La stringa descrive una vulnerabilità di rete, a bassa complessità e senza prerequisiti aggiuntivi, che richiede privilegi elevati e non interazione dell'utente. Il punteggio finale va calcolato con la funzione CVSS v4 indicata nelle slide.
 
 # Catalogazione delle Vulnerabilità
 I sistemi CVE e CVSS,, rappresentano un importante passo verso la creazione di un catalogo uniforma di vulnerabilità.
@@ -29,6 +32,7 @@ I sistemi CVE e CVSS,, rappresentano un importante passo verso la creazione di u
 - **Common Weakness Enueration (CWE)**: Cataloga in modo uniforme 
 
 ## CWE
+Per la distinzione tra CVE, CVSS e CWE e per gli elementi di una scheda CWE, consulta [[05_Vulnerabilita_Software_e_Catalogazione#ALTRI STANDARD|Vulnerabilità software e catalogazione]].
 
 
 # Sfruttare le vulnerabilità
@@ -82,16 +86,8 @@ I migliori spyware modificano configurazioni e/o registri del computer per non e
 
 # APT
 **Advanced Persistent Threat**
-Tipologie di attacchi che riguardano soprattutto aziende medio-grandi in quanto sono attacchi con invesitimenti alti.
 
-Questo attacco è formato da: 
-1. Reco
-2. 1
-3. 1
-4. 1
-5. 1
-6. 
-7. Maintaining persistence
+La sequenza completa di ricognizione, intrusione, installazione di backdoor, furto di credenziali, movimento laterale, esfiltrazione e persistenza è riassunta in [[06_Accesso_Iniziale_Malware_e_DoS#ADVANCED PERSISTENT THREAT (APT)|Accesso iniziale, malware e DoS]]. Questa vecchia bozza non contiene una trattazione autonoma completa dell'APT.
 
 # DoS
 **Denial of Service**
@@ -152,7 +148,7 @@ Per rilevare/bloccare questo tipo di attacco, si deve filtrare i paccetti che ha
 Però questo tipo di filtro è efficacie soltanto con attacchi provenienti dall'interno della LAN.
 ## DoS che sfruttano vulnerabilità
 L’attaccante cerca di rendere la vittima irraggiungibile o inutilizzabile, per saturazione di una risorsa o a causa dell’overhead indotto per la gestione dell’evento di attacco.
-Sono attacchi ti tipo **brute-force**.
+Questi attacchi mirano a saturare risorse (CPU, memoria, spazio su disco, connessioni o banda) mediante flooding o richieste costose da elaborare; non sono necessariamente attacchi di forza bruta.
 La soluzione è in gran parte legata alla protezione delle comunicazioni con l’attaccante.
 
 L'attacante raggiunge il suo obiettivo facendo saturare le risorse del sistema:
@@ -227,7 +223,7 @@ Possibilità di **eseguire più attacchi** di tipi flooding.
 Da vari anni si fa uso di **botnet**.
 
 ## Sistemi di amplificazione
-L'amplificazione partenda dal 2018 sfrutta sistemi **memcachedmalconfig**. Memcached è una **funzione** di caching nata per migliorare i tempi di risposta da dischi e database e utilizzata per ridurre i tempi di caricamento dei dati via rete da siti Web.
+Gli attacchi del 2018 hanno sfruttato server **Memcached mal configurati**. Memcached è un servizio di cache usato per ridurre i tempi di accesso ai dati; server esposti su UDP potevano rispondere a richieste non autenticate e amplificare il traffico verso la vittima.
 
 ## Botnet
 Rete di computer robotizzati (zombie) che costituisce un vero e proprio esercito di computer compromessi.
@@ -270,9 +266,9 @@ Un sistema UNIX è formato da **demoni**, *utenti* che eseguono comandi, ma che 
 
 Oltre a normali permessi esiste un altro permesso, rappresentato dal bit SETUID:
 - Rappresentazione ottale
-e dal bit SETGUID:
+e dal bit SETGID:
 
-SETUID $\to$ user ID di chi ha lanciato il programma se è attivo, rappresenta l'user ID del creatore del file
+SETUID $\to$ user ID di chi ha lanciato il programma; se è attivo, l'user ID effettivo diventa quello del proprietario del file
 GROUPID $\to$ group ID primario di chi ha lanciato il comando, se attivo group ID primario del file.
 
 é possibile cambiare la persona **effettiva** che esegue il file.
@@ -290,7 +286,7 @@ Gli ID reali rappresentano gruppo e utemte di chi ha eseguito il file, invece qu
 
 
 ## MEDIAZIONE INCOMPLETA
-
+Si verifica quando il programma non controlla correttamente dati intermedi che influenzano un'operazione critica. Per definizione, esempi e contromisure consulta [[08_Vulnerabilita_Software_Comuni#MEDIAZIONE INCOMPLETA|Vulnerabilità software comuni]].
 
 
 
@@ -312,7 +308,7 @@ Di solito viene considerato come un **semplice bug**, ma se viene sfruttata in u
 Ci sono diversi tipi di buffer overflow, in base al tipo di memoria e al modo di allocazione:
 - **Stack segment**
 - Heap segment
-- Format segment
+- Format string
 
 **BUFFER**: spazio contiguo di memoria contenente di solito, dati dello stesso tipo
 ### STACK SEGMENT

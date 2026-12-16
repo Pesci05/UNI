@@ -22,10 +22,6 @@ aliases:
 
 ## 1. Moduli del Corso
 
-- [ ] **Tecniche di Difesa e Crittografia**
-  - Indice: [[Tecniche di difesa - Indice]]
-  - Argomenti chiave: Sicurezza perimetrale, crittografia moderna e classica, algoritmi simmetrici e asimmetrici, funzioni di hash e firme digitali.
-
 - [ ] **Informatica Forense**
   - Indice: [[Informatica Forense - Indice]]
   - Argomenti chiave: Procedura penale e civile, attori e accertamenti, attendibilità del prova digitale, standard ISO/IEC 27037, metodologia NIST/ISO, acquisizione, conservazione e Mobile Forensics.
@@ -34,6 +30,10 @@ aliases:
   - Indice: [[Attacchi e vulnerabilità]]
   - Argomenti chiave: Terminologia di sicurezza, strategie di difesa e vulnerability management, initial access, privilege escalation (pt. 1 e pt. 2).
 
+- [ ] **Tecniche di Difesa e Crittografia**
+  - Indice: [[Tecniche di difesa - Indice]]
+  - Argomenti chiave: Sicurezza perimetrale, crittografia moderna e classica, algoritmi simmetrici e asimmetrici, funzioni di hash e firme digitali.
+
 ---
 
 ## 📅 Roadmap di Studio
@@ -41,9 +41,9 @@ aliases:
 > [!tip] Obiettivo del piano
 > Usa questa checklist per organizzare lo studio e la revisione dei singoli moduli di Cyber Security.
 
-- [ ] **Modulo 1 — Tecniche di Difesa e Crittografia**: Approfondire in [[Tecniche di difesa - Indice]]
-- [ ] **Modulo 2 — Informatica Forense**: Approfondire in [[Informatica Forense - Indice]]
-- [ ] **Modulo 3 — Attacchi e Vulnerabilità**: Approfondire in [[Attacchi e vulnerabilità]]
+- [ ] **Modulo 1 — Informatica Forense**: Approfondire in [[Informatica Forense - Indice]]
+- [ ] **Modulo 2 — Attacchi e Vulnerabilità**: Approfondire in [[Attacchi e vulnerabilità]]
+- [ ] **Modulo 3 — Tecniche di Difesa e Crittografia**: Approfondire in [[Tecniche di difesa - Indice]]
 
 ---
 
