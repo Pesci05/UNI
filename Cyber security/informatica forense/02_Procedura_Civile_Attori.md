@@ -53,7 +53,8 @@ L'esperto può essere:
 
 ## Vicende comuni
 - Giudice e PM hanno l'**obbligo di astensione** dal giudicare la vicenda processuale in certe circostanze (es. art. 51 c.p.c. per il civile, art. 36 c.p.p. per il penale), ovvero quando ciò risulti opportuno $\to$ se non si astengono, le parti possono **ricusarli** (eccepire la sussistenza di un motivo di astensione).
-    - *Nota:* Come visto nella nota [[01_Procedura_Penale_Attori]], nel penale il PM non può essere ricusato, a differenza del Giudice; nel civile, l'imparzialità del giudice è garantita dal medesimo istituto.
+>[!note] 
+>Come visto nella nota [[01_Procedura_Penale_Attori]], nel penale il PM non può essere ricusato, a differenza del Giudice; nel civile, l'imparzialità del giudice è garantita dal medesimo istituto.
 - **Ausiliari tecnici**:
     - **CTU (Consulente Tecnico d'Ufficio)**: ausiliario del giudice. Ha obbligo di astenersi in presenza di gravi ragioni o motivi ex art. 51 c.p.c.; in difetto, può essere **ricusato** dalle parti nei termini di legge (art. 63, 192 c.p.c.).
     - **CTP (Consulente Tecnico di Parte)**: tecnico di fiducia della parte. **Non è ricusabile**, poiché non è un ausiliario imparziale del giudice. La sua condotta è tuttavia vincolata da doveri di correttezza e dai codici deontologici della sua professione.
@@ -68,7 +69,7 @@ L'esperto può essere:
 # Regole comuni
 - **Principio della domanda** (art. 99 c.p.c.)
 	Il **giudice** può provvedere solo su istanza di parte: il processo civile non inizia d'ufficio, ma necessita dell'impulso della parte mediante **domanda giudiziale** (*nemo iudex sine actore*).
-	- *Differenza penale:* A differenza dell'azione penale, che per il PM è un dovere costituzionale obbligatorio (art. 112 Cost., come annotato in [[01_Procedura_Penale_Attori]]), l'azione civile è retta dalla piena disponibilità del diritto da parte dell'attore.
+	- *Differenza penale:* A differenza dell'azione penale, che per il PM è un dovere costituzionale obbligatorio (art. 112 Cost., come annotato in [[01_Procedura_Penale_Attori]]), l'azione civile è retta dalla piena disponibilità del diritto da parte dell'attore. 
 - **Principio dispositivo** (art. 115 c.p.c.)
 	L'attore (e le parti in generale) hanno l'onere di allegare e fornire le prove a sostegno dei fatti dedotti in giudizio (*iudex iuxta alligata et probata iudicare debet*). In sede civile vige il divieto per il giudice di ricercare d'ufficio le prove, salve le limitate eccezioni previste dalla legge.
 	- *Differenza penale:* Nel processo penale il giudice gode di maggiori poteri istruttori officiosi d'ufficio (es. art. 507 c.p.p.), poiché è in gioco l'accertamento della verità materiale per la tutela della collettività.
@@ -100,7 +101,8 @@ Attività con cui si accertano le condizioni per pervenire l'**accoglimento** o 
 	- **Trattazione** $\to$ si discutono le domande e le eccezioni
 	- **Probatoria**  $\to$ si realizza la raccolta e la valutazione di prove 
 3. **Decisoria** $\to$ Caratterizzata dell'emissione della sentenza da parte del giudice
->[!warning] Tali fasi non si susseguono sempre in ordine logico e naturale; talvolta una di esse può anche mancare! La distinzione pertanto è meramente indicativa
+>[!warning]
+> Tali fasi non si susseguono sempre in ordine logico e naturale; talvolta una di esse può anche mancare! La distinzione pertanto è meramente indicativa
 
 ![[Pasted image 20261202160735.png]]
 
@@ -129,11 +131,11 @@ Possono essere classificati come:
 
 
 ### Procedimenti cautelari
-**Sequestro** (giudiziario o conservativo): per assicurare che un bene/prova non venga disperso nel tempo necessario per il processo esecutivo, ovvero se è controverso il diritto all'esibizione della prova.
-**Istruzione preventiva**: per assicurare immediata assunzione mezzo di prova prima del processo ordinario di cognizione, al momento della cui celebrazione la prova potrebbe non esserci più/essere stata alterata $\implies$ Accertamento tecnico preventivo
-**Provvedimenti di emergenza**: Per far cessare una situazione di pericolo. Presupposti:
-- *Fumus boni iuris*: sommaria fondatezza delle ragioni addotte.
-- *Periculum in mora*: danno arrecabile al bene nel tempo necessario ad ottenere la sentenza nel procedimento ordinario.
+- **Sequestro** (giudiziario o conservativo): per assicurare che un bene/prova non venga disperso nel tempo necessario per il processo esecutivo, ovvero se è controverso il diritto all'esibizione della prova.
+- **Istruzione preventiva**: per assicurare immediata assunzione mezzo di prova prima del processo ordinario di cognizione, al momento della cui celebrazione la prova potrebbe non esserci più/essere stata alterata $\implies$ Accertamento tecnico preventivo
+- **Provvedimenti di emergenza**: Per far cessare una situazione di pericolo. Presupposti:
+	- *Fumus boni iuris*: sommaria fondatezza delle ragioni addotte.
+	- *Periculum in mora*: danno arrecabile al bene nel tempo necessario ad ottenere la sentenza nel procedimento ordinario.
 
 > [!tip] Ruolo del CTP nell'ATP e nell'istruzione preventiva (ambito informatico)
 > Il CTP interviene nell'analisi ed esaltazione degli elementi tecnici a sostegno del ricorrente/resistente, nella formulazione del quesito al CTU e nelle osservazioni alla relazione del CTU.
@@ -154,7 +156,7 @@ Le sue fasi sono:
 	[[L1_2 - Attori e accertamenti nella procedura civile.pdf#page=21|L1_2 - Attori e accertamenti nella procedura civile, pagina 21]]
 >[!note] **PRECLUSIONE** per il convenuto se agisce in riconvenzionale $\implies$ termine ultimo per avanzare richieste all’attore (e non soltanto per opporsi alle sue richieste)
 2. **istruttoria** $\to$ Si acquisiscono gli elementi di fatto per definire il giudizio. Il procedimento in questa **fase è diretta dal Giudice Istruttore** ed istruisce la causa che viene ulteriormente divisa in:
-	- **Trattazione** $\to$ si discutono le domande e le eccezione
+	- **Trattazione** $\to$ si discutono le domande e le eccezioni
 		- comparizione e verifica regolare costituzione delle parti davanti al G.I.
 		- il G.I. verifica d’ufficio la regolarità del contradditorio
 		- tentativo di conciliazione
@@ -249,7 +251,7 @@ Sono tutte quelle attività che evengo fatte attraverso l'ausilio di personale t
 
 ### Accertamento
 - Una volta affidato all'esperto l'incarico e instaurato il contradditorio, il procedimento non prevede alcuna udienza
-- Il consulente tecnico d'ufficio, una volta fatto giuramente, dovrà fare una relazione tecnica con la presenza del consulente tecnico di parte
+- Il consulente tecnico d'ufficio, una volta fatto giuramento, dovrà fare una relazione tecnica con la presenza del consulente tecnico di parte
 - Il termine per il deposito della relazione verrà stabilito dal giudice
 - Se il giudice verifica che l'ATP non è stato concluso/iniziato, il giudice assegna un **termine di 15gg**.
 - il procedimento di ATP si conclude con il deposito della relazione di consulenza tecnica, cui segue la liquidazione del compenso al consulente nominato dal giudice.

@@ -55,7 +55,8 @@ Gli attori di un processo penale sono **suddivisi in 4 parti**:
 ## Situazioni di astensione di perito e C.T
 - Se ha partecipato, in un ruolo opposto, in un processo vertente sulle stesse circostanze di fatto e diritto coinvolgenti le medesime persone
 
->[!note] Es: già Consulente tecnico del P.M. in primo grado non può assumere altro ruolo in appello
+>[!note] 
+>Es: già Consulente tecnico del P.M. in primo grado non può assumere altro ruolo in appello
 
 - Se si è sommariamente espresso, in termini professionali, sulla vicenda sottoposta al suo esame, salvo in questo caso espressa informazione della parte processuale che gli conferisce in seguito l’incarico e previa autorizzazione dalla parte che per prima lo ha cercato
 
@@ -81,7 +82,8 @@ Successione di **atti e/o comportamenti** che da un evento(notizia di reato) giu
 - **Udienza preliminare**
 - **Dibattimento ed istruzione probatoria**
 - **Decisione**
-**Sentenza finale**.
+ **Sentenza finale**
+
 
 ![[Pasted image 20261129235442.png]]
 
@@ -122,7 +124,7 @@ Si manifesta in:
 
 - **Rilevanza** della notitia criminis per consulente/perito:
 	- Descrizione analitica del fatto e delle sue circostanze
-	- Dedizione tecniche a sostegno del fatto segnalato
+	- Deduzione tecniche a sostegno del fatto segnalato
 	- Indirizza le indagini preliminari
 	- Utili ai fini della strategia difensiva/tesi accusatoria
 
@@ -195,7 +197,7 @@ Si distinguono in:
 	Questi mezzi sono attività pre-processuali, volte all'acquisizione diretta o indiretta della prova, ossia al reperimento del diretto mezzo di prova o, indirettamente, dalle sue fonti.
 	**La ricerca preliminare delle fonti**:
 	- **Individuano/assicurano**: al procedimento non prove, ma fonti di prova.
-	- **Attività** cd. a sorpresa, per esse non è ammissibile una preventiva dialettica delle parti dinnanzi al giudice e non sono ma ripetibili
+	- **Attività** cd. a sorpresa, per esse non è ammissibile una preventiva dialettica delle parti dinnanzi al giudice e non sono mai ripetibili
 
 >[!note] 
 >- Possono essereci mezzi di prova senza mezzi di ricerca della prova, ma **non il contrario**.
@@ -325,11 +327,11 @@ L'intercettazione è definita come la **captazione** occulta e contestuale di un
 - **Gravi indizi di reato**
 
 ### Garanzie
-- **Nel caso di urgenza,** il PM dispone l'intercettazione con decreto motivatocha va comunicato immediatamente e non oltre le 24 ore al GIP, il quale deve decidere entro 48 ore se convalidarla o meno, di base la durata del decreto non **dura oltre i 15 giorni**, prorogato solo su decisione del giudice.
+- **Nel caso di urgenza,** il PM dispone l'intercettazione con decreto motivato che va comunicato immediatamente e non oltre le 24 ore al GIP, il quale deve decidere entro 48 ore se convalidarla o meno, di base la durata del decreto non **dura oltre i 15 giorni**, prorogato solo su decisione del giudice.
 
 **Dopo le intercettazioni**
 - **Entro 5 giorni** il PM deve **depositare i verbali, le registrazioni ed i decreti**.
-- Scaduto il termnale del deposito il GIP, su richiesta del PM o delle altri parti, dispone l'**acquisizione** delle intercettazioni indicate dalle parti e la **trascrizione** di esse in modalità di **perizia**
+- Scaduto il termine del deposito il GIP, su richiesta del PM o delle altri parti, dispone l'**acquisizione** delle intercettazioni indicate dalle parti e la **trascrizione** di esse in modalità di **perizia**
 - Le **trascrizioni** vanno inserite nel **fascicolo del dibattimento**, verbali e registrazioni sono conservati presso l'ufficio del PM.
 
 ## Accertamenti tecnici

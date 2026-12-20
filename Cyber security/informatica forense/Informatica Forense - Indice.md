@@ -23,10 +23,10 @@ aliases:
 
 ## 1. Fondamenti Giuridici e Procedurali
 
-- [ ] **Procedura penale**
+- [x] **Procedura penale**
   - Nota: [[01_Procedura_Penale_Attori]]
   - Argomenti chiave: Soggetti, fasi, accertamenti e perizia nel processo penale.
-- [ ] **Procedura civile**
+- [x] **Procedura civile**
   - Nota: [[02_Procedura_Civile_Attori]]
   - Argomenti chiave: Parti, giudice, CTU/CTP, principi del processo civile.
 

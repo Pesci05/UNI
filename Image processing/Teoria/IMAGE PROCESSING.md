@@ -23,19 +23,19 @@ aliases:
 
 ## 1. Fondamenti e Strumenti
 
-- [ ] **Introduzione**
+- [x] **Introduzione**
   - Slide: [[01 - Introduzione]]
   - Lab: [[IMAGE FORMATION]]
   - Argomenti chiave: Concetti base, immagini multidimensionali, tipi di output, obiettivi del processing.
 
-- [ ] **Immagini Digitali**
+- [x] **Immagini Digitali**
   - Slide: [[02 - Immagini Digitali]]
-  - Lab: [[IMAGE FORMATION#Da immagine continua a digitale]]
+  - Lab: [[Image Formation - Immagine digitale e sensori]]
   - Argomenti chiave: Spettro EM, visione umana, campionamento spaziale/temporale, quantizzazione.
 
 - [ ] **Introduzione a NumPy**
   - Slide: [[07 - Introduzione a NumPy]]
-  - Lab: [[IMAGE FORMATION#OpenCV: frame come array NumPy]]
+  - Lab: [[Image Formation - Acquisizione con OpenCV e UVC]]
   - Argomenti chiave: Array, slicing, indicizzazione, viste vs copie, performance in OpenCV.
 
 ---
@@ -44,27 +44,27 @@ aliases:
 
 - [ ] **Istogrammi**
   - Slide: [[03 - Istogrammi]]
-  - Lab: [[IMAGE FORMATION#Esposizione vs Gain (a parità di luminosità finale)]]
+  - Lab: [[IMAGE FORMATION]]
   - Argomenti chiave: Luminosità, contrasto, binning, istogrammi a colori.
 
 - [ ] **Operatori Puntuali**
   - Slide: [[04 - Operatori Puntuali]]
-  - Lab: [[IMAGE FORMATION#Tipi di Threshold]]
+  - Lab: [[IMAGE FORMATION]]
   - Argomenti chiave: Operatori omogenei, thresholding, clamping, equalizzazione istogrammi.
 
 - [ ] **Filtri**
   - Slide: [[05 - Filtri]]
-  - Lab: [[IMAGE FORMATION#CANNY edge detector: Pipeline]]
+  - Lab: [[IMAGE FORMATION]]
   - Argomenti chiave: Filtri lineari, convoluzione, kernel, padding, filtro gaussiano.
 
 - [ ] **Rumore e Filtri Non Lineari**
   - Slide: [[06 - Rumore e Filtri Non Lineari]]
-  - Lab: [[IMAGE FORMATION#Sorgenti di rumore]]
+  - Lab: [[IMAGE FORMATION]]
   - Argomenti chiave: Tipi di rumore (Salt & Pepper, Gaussiano, etc.), image restoration, filtri mediani/min/max.
 
 - [ ] **Edge Detection**
   - Slide: [[08 - Edge Detection]]
-  - Lab: [[IMAGE FORMATION#Edges to countours]], [[IMAGE FORMATION#CANNY edge detector: Pipeline]]
+  - Lab: [[IMAGE FORMATION]]
   - Argomenti chiave: Derivate, gradiente, Sobel, pipeline di Canny (NMS, doppia soglia, isteresi).
 
 ---
@@ -73,7 +73,6 @@ aliases:
 
 - [ ] **Il Colore**
   - Slide: [[09 - Il Colore]]
-  - Lab: [[IMAGE FORMATION#Selezione spettrale (Spectral selection)]]
   - Argomenti chiave: Fisica colore, teoria tristimolo, scala grigi, spazi colore (RGB, HSV, CIELAB).
 
 - [ ] **Complessità Computazionale**
@@ -92,11 +91,17 @@ aliases:
 > Percorso strutturato per coprire teoria e pratica in [[IMAGE FORMATION]].
 
 - [ ] **Giorno 1-2**: Fondamenti ([[01 - Introduzione|Introduzione]], [[02 - Immagini Digitali|Immagini Digitali]])
+  - Lab: [[IMAGE FORMATION]]
 - [ ] **Giorno 3**: Strumenti ([[07 - Introduzione a NumPy|Introduzione a NumPy]])
+  - Lab: [[IMAGE FORMATION]]
 - [ ] **Giorno 4-5**: Operazioni spaziali ([[03 - Istogrammi|Istogrammi]], [[04 - Operatori Puntuali|Operatori Puntuali]])
+  - Lab: [[IMAGE FORMATION]], [[IMAGE FORMATION]]
 - [ ] **Giorno 6-7**: Filtri e Rumore ([[05 - Filtri|Filtri]], [[06 - Rumore e Filtri Non Lineari|Rumore e Filtri Non Lineari]])
+  - Lab: [[IMAGE FORMATION]], [[IMAGE FORMATION]]
 - [ ] **Giorno 8-9**: Rilevamento bordi ([[08 - Edge Detection|Edge Detection]])
+  - Lab: [[IMAGE FORMATION]], [[IMAGE FORMATION]]
 - [ ] **Giorno 10-11**: Gestione colore ([[09 - Il Colore|Il Colore]])
+  - Lab: [[IMAGE FORMATION]]
 - [ ] **Giorno 12**: Performance ([[10 - Complessità Computazionale|Complessità Computazionale]])
 - [ ] **Giorno 13-14**: Frequenze e filtraggio ([[11 - Trasformata di Fourier|Trasformata di Fourier]])
 
