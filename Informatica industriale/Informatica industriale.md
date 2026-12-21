@@ -23,12 +23,12 @@ aliases:
 
 ## 1. Fondamenti e Software Embedded
 
-- [ ] **Automi e macchine a stati finiti**
+- [x] **Automi e macchine a stati finiti**
   - Slide: [[02 - Automata and machines.pdf]]
   - Lab: [[Lab_Arduino.pdf]]
   - Argomenti chiave: Macchine a stati finiti (automi), processi sincroni (polling/busy-wait) vs asincroni (`yield`, `sleep`).
 
-- [ ] **Ingegneria software embedded**
+- [x] **Ingegneria software embedded**
   - Slide: [[04 - Engineering embedded software.pdf]]
   - Lab: [[Lab_Cpp.pdf]], [[Lab_STM.pdf]]
   - Argomenti chiave: Principi SOLID per embedded (SRP, ISP, DIP), Design Patterns, State Pattern per FSM e architettura HAL (Proxy + Adapter).
@@ -37,7 +37,7 @@ aliases:
 
 ## 2. Automazione Industriale
 
-- [ ] **PLC e automazione industriale**
+- [x] **PLC e automazione industriale**
   - Slide: [[05 - Programmable logic controllers.pdf]], [[06 - PLC programming.pdf]]
   - Lab: [[Lab_Codesys.pdf]]
   - Argomenti chiave: Architettura hardware PLC (no-OS, determinismo), differenze con MCU/MPU, sistema I/O, attuatori e alimentazione sourcing/sinking.
@@ -56,6 +56,11 @@ aliases:
   - Lab: —
   - Argomenti chiave: Da grafica (OpenGL) a calcolo generico, confronto CPU vs GPU, pipeline GPU, Streaming Multiprocessor (SM), limiti SIMT e framework (CUDA, HIP, SYCL, Metal).
 
+- [ ] **FPGA - Field Programmable Gate Arrays**
+  - Slide: [[10 - Field-Programmable Gate Arrays.pdf]]
+  - Lab: —
+  - Argomenti chiave: Reconfigurable computing, architettura FPGA (CLB, LUT, bitstream), High-Level Synthesis (HLS), SoC eterogenei (Xilinx Zynq/UltraScale+), programmazione CAD vs OpenCL e accelerazione CNN.
+
 ---
 
 ## 4. Concorrenza e Sistemi POSIX
@@ -67,18 +72,19 @@ aliases:
 
 ---
 
-## 📅 Piano di Studio (7 Giorni)
+## 📅 Piano di Studio (8 Giorni)
 
 > [!tip] Obiettivo del piano
 > Un percorso strutturato giorno per giorno per coprire tutta la teoria del corso e collegarla con la pratica di laboratorio ([[LAB_MATERIAL]] e [[Posix]]).
 
-- [ ] **Giorno 1 — FSM e Fondamenti**: [[Automi e macchine a stati finiti]]
-- [ ] **Giorno 2 — Software Engineering**: [[Ingegneria software embedded]]
-- [ ] **Giorno 3 — Automazione e PLC**: [[PLC e automazione industriale]]
+- [x] **Giorno 1 — FSM e Fondamenti**: [[Automi e macchine a stati finiti]]
+- [x] **Giorno 2 — Software Engineering**: [[Ingegneria software embedded]]
+- [x] **Giorno 3 — Automazione e PLC**: [[PLC e automazione industriale]]
 - [ ] **Giorno 4 — Parallelismo**: [[Programmazione parallela]]
 - [ ] **Giorno 5 — GPU Computing**: [[GPGPU e calcolo su GPU]]
-- [ ] **Giorno 6 — Concorrenza Base**: [[Concorrenza e sincronizzazione]] (Teoria e primitive)
-- [ ] **Giorno 7 — Concorrenza Avanzata e POSIX**: [[Concorrenza e sincronizzazione]] + [[Posix]]
+- [ ] **Giorno 6 — Hardware Riconfigurabile ed Eterogeneo**: [[FPGA - Field Programmable Gate Arrays]]
+- [ ] **Giorno 7 — Concorrenza Base**: [[Concorrenza e sincronizzazione]] (Teoria e primitive)
+- [ ] **Giorno 8 — Concorrenza Avanzata e POSIX**: [[Concorrenza e sincronizzazione]] + [[Posix]]
 
 ---
 

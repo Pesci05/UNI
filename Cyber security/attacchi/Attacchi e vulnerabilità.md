@@ -16,8 +16,8 @@ aliases:
 
 ## Fondamenti e modelli di sicurezza
 
-- [ ] **Crimini, rischio e vulnerabilita tecnologiche** - [[01_Crimini_Rischio_Vulnerabilita_Tecnologiche]]
-- [ ] **Attaccanti** - [[02_Attaccanti]]
+- [x] **Crimini, rischio e vulnerabilita tecnologiche** - [[01_Crimini_Rischio_Vulnerabilita_Tecnologiche]]
+- [x] **Attaccanti** - [[02_Attaccanti]]
 - [ ] **Principi e architetture di sicurezza** - [[03_Principi_e_Architetture_di_Sicurezza]]
 - [ ] **Cyber Kill Chain e MITRE ATT&CK** - [[04_Cyber_Kill_Chain_e_MITRE_ATTCK]]
 

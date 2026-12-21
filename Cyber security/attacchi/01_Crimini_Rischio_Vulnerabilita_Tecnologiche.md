@@ -38,7 +38,7 @@ L'errore è stato cambiare lo scopo di Internet, perchè diventato un sistema di
 
 **Evoluzione delle applicazioni e servizi informatici 
 Prima**: 
-- Poche applicazioni informatiche indispensabili per il funzionamento complessivo dell’organ 
+- Poche applicazioni informatiche indispensabili per il funzionamento complessivo dell’organo
 - Poche informazioni digitalizzate e memorizzate in database 
 - Pochi dipendenti autorizzati ad accedere alle informazioni digitali 
 - Poche applicazioni (forse nessuna) con vincoli di interattività e di disponibilità deter- minanti per il successo dell’organizzazione 

@@ -34,7 +34,7 @@ aliases:
 
 ## 2. Principi, Metodologia e Valutazione
 
-- [ ] **Principi dell'informatica forense**
+- [x] **Principi dell'informatica forense**
   - Nota: [[03_Principi_Informatica_Forense]]
   - Argomenti chiave: Ruolo del consulente, limiti della prova digitale.
 - [ ] **Attendibilità della prova**
@@ -68,9 +68,9 @@ aliases:
 > [!tip] Obiettivo del piano
 > Un percorso strutturato per padroneggiare la metodologia standardizzata (NIST/ISO) e la pratica forense.
 
-- [ ] **Giorno 1 — Procedura Penale**: [[01_Procedura_Penale_Attori]]
-- [ ] **Giorno 2 — Procedura Civile**: [[02_Procedura_Civile_Attori]]
-- [ ] **Giorno 3 — Principi Forensi**: [[03_Principi_Informatica_Forense]]
+- [x] **Giorno 1 — Procedura Penale**: [[01_Procedura_Penale_Attori]]
+- [x] **Giorno 2 — Procedura Civile**: [[02_Procedura_Civile_Attori]]
+- [x] **Giorno 3 — Principi Forensi**: [[03_Principi_Informatica_Forense]]
 - [ ] **Giorno 4 — Attendibilità e Prova**: [[04_Attendibilita_Prova_Digitale]]
 - [ ] **Giorno 5 — Metodologia (NIST/ISO)**: [[05_Metodologia_Forense_NIST_ISO]]
 - [ ] **Giorno 6 — Standard ISO 27037**: [[06_ISO-IEC_27037]]

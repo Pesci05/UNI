@@ -42,12 +42,12 @@ aliases:
 
 ## 2. Elaborazione nel Dominio Spaziale
 
-- [ ] **Istogrammi**
+- [x] **Istogrammi**
   - Slide: [[03 - Istogrammi]]
   - Lab: [[IMAGE FORMATION]]
   - Argomenti chiave: Luminosità, contrasto, binning, istogrammi a colori.
 
-- [ ] **Operatori Puntuali**
+- [x] **Operatori Puntuali**
   - Slide: [[04 - Operatori Puntuali]]
   - Lab: [[IMAGE FORMATION]]
   - Argomenti chiave: Operatori omogenei, thresholding, clamping, equalizzazione istogrammi.
@@ -90,11 +90,11 @@ aliases:
 > [!tip] Obiettivo del piano
 > Percorso strutturato per coprire teoria e pratica in [[IMAGE FORMATION]].
 
-- [ ] **Giorno 1-2**: Fondamenti ([[01 - Introduzione|Introduzione]], [[02 - Immagini Digitali|Immagini Digitali]])
+- [x] **Giorno 1-2**: Fondamenti ([[01 - Introduzione|Introduzione]], [[02 - Immagini Digitali|Immagini Digitali]])
   - Lab: [[IMAGE FORMATION]]
 - [ ] **Giorno 3**: Strumenti ([[07 - Introduzione a NumPy|Introduzione a NumPy]])
   - Lab: [[IMAGE FORMATION]]
-- [ ] **Giorno 4-5**: Operazioni spaziali ([[03 - Istogrammi|Istogrammi]], [[04 - Operatori Puntuali|Operatori Puntuali]])
+- [x] **Giorno 4-5**: Operazioni spaziali ([[03 - Istogrammi|Istogrammi]], [[04 - Operatori Puntuali|Operatori Puntuali]])
   - Lab: [[IMAGE FORMATION]], [[IMAGE FORMATION]]
 - [ ] **Giorno 6-7**: Filtri e Rumore ([[05 - Filtri|Filtri]], [[06 - Rumore e Filtri Non Lineari|Rumore e Filtri Non Lineari]])
   - Lab: [[IMAGE FORMATION]], [[IMAGE FORMATION]]
