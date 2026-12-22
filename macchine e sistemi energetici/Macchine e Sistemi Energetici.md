@@ -22,9 +22,9 @@ aliases:
 ---
 
 ## 1. Fondamenti e Termodinamica
-- [ ] **Introduzione al corso**
+- [x] **Introduzione al corso**
   - Nota: [[Introduzione al corso]]
-- [ ] **Termodinamica di base**
+- [x] **Termodinamica di base**
   - Nota: [[Termodinamica di base]]
   - Argomenti chiave: Sistemi, funzioni di stato, 1°/2° principio, gas perfetto, scambiatori, lavoro espansione/compressione, Carnot.
 

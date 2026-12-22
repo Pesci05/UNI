@@ -86,8 +86,8 @@ $$pV = nRT$$
 
 | Tipo | Definizione |
 |------|-------------|
-| $C_v$ | Calore per alzare 1 K a **volume costante** (1 kg sostanza) |
-| $C_p$ | Calore per alzare 1 K a **pressione costante** (1 kg sostanza) |
+| $c_v$ | Calore per alzare 1 K a **volume costante** (1 kg di sostanza) |
+| $c_p$ | Calore per alzare 1 K a **pressione costante** (1 kg di sostanza) |
 
 $C$ indica "resistenza" a scaldarsi: più grande → più calore serve.
 
@@ -115,12 +115,12 @@ $$\Delta U = Q - L$$
 $$H = U + pV$$
 
 Per **gas perfetto** ($pV=nRT$, $U=U(T)$):
-$$dH = dU + d(pV) = nC_V dT + nR dT = n(C_V+R)dT = nC_p dT$$
+$$dH = dU + d(pV) = nC_{V,m}dT+nR dT=nC_{p,m}dT$$
 
 ---
 
 ### Trasformazione isobara
-$Q = \Delta U + L$, con $L = p\Delta V$:
+Per un sistema chiuso con solo lavoro di espansione $p\,dV$ e pressione costante, $Q = \Delta U + L$, con $L = p\Delta V$:
 $$Q = \Delta U + p\Delta V = \Delta H$$
 
 - **Esotermica**: $Q<0$ (rilascia calore)
@@ -190,11 +190,19 @@ $$\begin{aligned}
 dE &= dQ_e - dL + dm_1\left( \frac{c_1^2}{2}+gz_1+u_1 \right) - dm_2\left( \frac{c_2^2}{2}+gz_2+u_2 \right) + p_1A_1ds_1 - p_2A_2ds_2 \\
 dE &= dQ_e - dL + dm_1\left( \frac{c_1^2}{2}+gz_1+h_1 \right) - dm_2\left( \frac{c_2^2}{2}+gz_2+h_2 \right)
 \end{aligned}$$
+>[!note] Componenti della formula:
+>- $dE$ → Energia scambiato nel sistema d’esempio
+>- $dQ_{e}$ → Calore scambiato con l’esterno
+>- $dL$ → Lavoro erogato dal fluido
+>- $dm_{1}\frac{c_{1}^2}{2}+gz_{1}+u_{1}$ → Energia cinetica, potenziale ed interna della massa entrante
+>- $dm_{1}\frac{c_{2}^2}{2}+gz_{2}+u_{2}$ → Energia cinetica, potenziale ed interna della massa uscente
+>- $p_{1}A_{1}ds_{1}$ → Lavoro di compressione della massa entrante
+>- $p_{2}A_{2}ds_{2}$ → Lavoro di espansione della massa uscente
 
 > **Riferimento slide:** [[002_IntroduzioneAlleMacchine_MN.pdf#page=7|pagina 7]]
 
 **Forma meccanica:**
-$$\frac{c_2^2}{2} - \frac{c_1^2}{2} + g(z_2 - z_1) + R + \int_1^2 v\,dp + 1 = 0$$
+$$\frac{c_2^2-c_1^2}{2}+g(z_2-z_1)+r+\int_1^2 v\,dp+l=0$$
 
 > **Riferimento slide:** [[002_IntroduzioneAlleMacchine_MN.pdf#page=11|pagina 11]]
 
@@ -227,15 +235,15 @@ Attraverso la turbina il fluido subisce:
 
 ### Lavoro isoentropico (ideale)
 $ds=0$ (adiabatica reversibile)
-$$l_{is} = \left(h_1 + \frac{c_1^2}{2}\right) - \left(h_2 + \frac{c_2^2}{2}\right) = h_{r1} - h_{r2}$$
+$$l_{is}=h_1-h_{2s}$$
 
 > **Riferimento slide:** [[002_IntroduzioneAlleMacchine_MN.pdf#page=14|pagina 14]], [[002_IntroduzioneAlleMacchine_MN.pdf#page=15|pagina 15]]
 
 ### Lavoro reale
-$$l_{reale} = h_1 - h_2$$
+$$l_{reale} = h_1 - h_2'$$
 
 ### Rendimento interno
-$$\eta_i = \frac{l_{reale}}{l_{is}} = \frac{h_1-h_2'}{h_1-h_2}$$
+$$\eta_i = \frac{l_{reale}}{l_{is}} = \frac{h_1-h_{2'}}{h_1-h_{2s}}$$
 
 > **Riferimento slide:** [[002_IntroduzioneAlleMacchine_MN.pdf#page=17|pagina 17]]
 
@@ -269,9 +277,10 @@ Ciclo **completamente reversibile** tra due sorgenti a $T$ costante.
 $l = q_1 - q_2$ (calore assorbito - calore ceduto)
 
 **Rendimento termodinamico Carnot:**
-$$\mu_{thC} = \frac{l}{q_1} = \frac{q_1-q_2}{q_1} = 1 - \frac{q_2}{q_1} = 1 - \frac{\Delta S \cdot T_A}{\Delta S \cdot T_B} = 1 - \frac{T_A}{T_B}$$
+Con $T_A$ temperatura assoluta della sorgente fredda e $T_B$ temperatura assoluta della sorgente calda:
+$$\mu_{thC} = \frac{l}{q_1} = \frac{q_1-q_2}{q_1} = 1 - \frac{q_2}{q_1} = 1 - \frac{T_A}{T_B}$$
 
-> **Riferimento slide:** [[001_Termodinamica_di_base_MN.pdf#page=15|pagina 15]]
+> **Riferimento slide:** [[002_IntroduzioneAlleMacchine_MN.pdf#page=21|pagina 21]]
 
 ---
 
