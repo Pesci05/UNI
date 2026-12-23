@@ -52,12 +52,12 @@ aliases:
   - Lab: [[IMAGE FORMATION]]
   - Argomenti chiave: Operatori omogenei, thresholding, clamping, equalizzazione istogrammi.
 
-- [ ] **Filtri**
+- [x] **Filtri**
   - Slide: [[05 - Filtri]]
   - Lab: [[IMAGE FORMATION]]
   - Argomenti chiave: Filtri lineari, convoluzione, kernel, padding, filtro gaussiano.
 
-- [ ] **Rumore e Filtri Non Lineari**
+- [x] **Rumore e Filtri Non Lineari**
   - Slide: [[06 - Rumore e Filtri Non Lineari]]
   - Lab: [[IMAGE FORMATION]]
   - Argomenti chiave: Tipi di rumore (Salt & Pepper, Gaussiano, etc.), image restoration, filtri mediani/min/max.
@@ -96,7 +96,7 @@ aliases:
   - Lab: [[IMAGE FORMATION]]
 - [x] **Giorno 4-5**: Operazioni spaziali ([[03 - Istogrammi|Istogrammi]], [[04 - Operatori Puntuali|Operatori Puntuali]])
   - Lab: [[IMAGE FORMATION]], [[IMAGE FORMATION]]
-- [ ] **Giorno 6-7**: Filtri e Rumore ([[05 - Filtri|Filtri]], [[06 - Rumore e Filtri Non Lineari|Rumore e Filtri Non Lineari]])
+- [x] **Giorno 6-7**: Filtri e Rumore ([[05 - Filtri|Filtri]], [[06 - Rumore e Filtri Non Lineari|Rumore e Filtri Non Lineari]])
   - Lab: [[IMAGE FORMATION]], [[IMAGE FORMATION]]
 - [ ] **Giorno 8-9**: Rilevamento bordi ([[08 - Edge Detection|Edge Detection]])
   - Lab: [[IMAGE FORMATION]], [[IMAGE FORMATION]]
