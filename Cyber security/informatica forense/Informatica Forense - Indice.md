@@ -37,10 +37,10 @@ aliases:
 - [x] **Principi dell'informatica forense**
   - Nota: [[03_Principi_Informatica_Forense]]
   - Argomenti chiave: Ruolo del consulente, limiti della prova digitale.
-- [ ] **Attendibilità della prova**
+- [x] **Attendibilità della prova**
   - Nota: [[04_Attendibilita_Prova_Digitale]]
   - Argomenti chiave: Dato digitale, attendibilità, scala di certezza di Casey.
-- [ ] **Metodologia forense (NIST/ISO)**
+- [x] **Metodologia forense (NIST/ISO)**
   - Nota: [[05_Metodologia_Forense_NIST_ISO]]
   - Argomenti chiave: Percorso metodologico, valutazione del reperto.
 - [ ] **ISO/IEC 27037**

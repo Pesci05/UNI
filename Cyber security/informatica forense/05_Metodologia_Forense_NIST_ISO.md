@@ -1,6 +1,6 @@
 L'informatica forense è quella disciplina che **raggruppa** tutte quelle attività di **individuazione, coservazione, estrazione e documentazione** di un dato memorizzato all'interno di un **supporto informatico**, al fine di essere valutato come prova nel processo.
 # Approccio metodologico
-Il consulente tecnio può confermare le propire conclusione tramite la **prova di resistenza giudiziaria**, questo può avveire soltante tramite un rigoroso percorso metodologico.
+Il consulente tecnio può confermare le propire conclusione tramite la **prova di resistenza giudiziaria**, questo può avvenire soltante tramite un rigoroso percorso metodologico.
 
 L'**attendibilità** del reperto è data da un'accurata **descrizione** di come sono stati **acquisiti** i reperti e con quali strumenti.
 Per esempio tutti i dati acquisiti in modalità live senza la controparte sono sempre esposti a **critiche di attendibilità**.

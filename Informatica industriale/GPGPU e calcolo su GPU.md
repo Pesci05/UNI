@@ -40,72 +40,44 @@ Le GP-GPU non sono limitate al rendering o ai data center, ma coprono tutte le p
 
 ---
 
-## 2. Perché usare la GPU? CPU vs GPU e paradigma SPMD
+## Perché GPU per calcolo?
 
-| Caratteristica | CPU | GPU |
-|---|---|---|
-| **Core** | Pochi core complessi (Out-of-Order, branch prediction, cache grandi) | **Migliaia di core semplici** (in-order, supporto FP, controllo ridotto) |
-| **Obiettivo progettuale** | Ottimizzata per **latenza** sul singolo thread | Ottimizzata per **throughput** su carichi *data-parallel* |
-| **Memoria** | Gerarchia profonda di cache (L1/L2/L3) per ridurre i tempi di accesso | **Banda enorme** verso DRAM dedicata (GDDR/HBM), cache piccole, gestione esplicita della località |
-| **Flusso di controllo** | Controllo di flusso arbitrario per ogni thread (MIMD) | Esecuzione **SIMT / Lockstep**: stessa istruzione su gruppi di thread |
+| CPU | GPU |
+|-----|-----|
+| Pochi core complessi (OoO, branch pred, cache grandi) | **Migliaia di core semplici** (in-order, SIMT) |
+| Ottimizzata per **latenza** single-thread | Ottimizzata per **throughput** data-parallel |
+| Memoria: cache gerarchiche profonde | Memoria: **bandwidth enorme** (HBM, GDDR6X), cache piccole |
+| Controllo flusso arbitrario | **SIMT**: stesso instruction stream su warp/wavefront |
 
-### Dall'elaborazione di immagini al modello SPMD
-Un caso d'uso tipico (mostrato nelle slide con una pipeline di **Face Detection**: *Color → Gray → Histogram equalization → Smoothing → Sobel filter → Canny filter → Detection*) evidenzia la struttura degli algoritmi adatti alla GPU:
-- **Altamente regolari**: basati su cicli `for` con limiti noti (righe e colonne dell'immagine).
-- **Massivamente paralleli**: migliaia di iterazioni indipendenti su dati adiacenti (pixel).
-
-Consideriamo l'esempio della **binarizzazione di un'immagine** in scala di grigi (pixel `unsigned char` in $[0, 255]$):
-
-```c
-#define GRAY_THRESHOLD 100
-#define WHITE 255
-#define BLACK 0
-
-void binarizeImage(const unsigned char inputImg[],
-                   unsigned char outputImg[],
-                   unsigned int imgDim)
-{
-    for (int i = 0; i < imgDim; i++) {   // <-- Multiple Data (iterazioni sui pixel)
-        if (inputImg[i] >= GRAY_THRESHOLD) // <-- Single Program (stesso algoritmo)
-            outputImg[i] = WHITE;
-        else
-            outputImg[i] = BLACK;
-    }
-}
-```
-
-> [!important] SPMD ≠ SIMD (concetto chiave delle slide)
-> A livello di **modello di programmazione**, la GPU adotta il paradigma **SPMD (*Single Program, Multiple Data*)**: ogni thread esegue lo **stesso programma** (il corpo del ciclo) su **dati diversi** (un pixel o un sottoinsieme di dati).  
-> Non va confuso con la programmazione vettoriale SIMD pura in cui il programmatore manipola registri vettoriali espliciti: in SPMD si scrive il codice scalare dal punto di vista del singolo thread; sarà poi l'hardware a raggruppare i thread in *warp* eseguendoli in **lockstep / SIMT**.
+> **Data center**: GPU sono *de facto* standard per AI training/inference, HPC, rendering farm.
 
 ---
 
-## 3. Architettura hardware della GPU
+## Pipeline GPU (semplificata)
 
-### Dalla pipeline multicore allo Streaming Multiprocessor (SM)
-In una CPU multicore tradizionale (*MIMD*), ogni core replica l'intera pipeline: **Fetch Unit (FU)**, **Decode Unit (DU)**, **Load (LD)**, **Execute (EX)** e **Memory/Store (MEM)**.
-
-Per integrare **migliaia di core** su un singolo chip senza sprecare area e potenza in logica di controllo, la GPU condivide le unità di front-end e di accesso alla memoria tra più unità di esecuzione (**CUDA Core**), raggruppandole in blocchi chiamati **Streaming Multiprocessor (SM)**:
-
-```text
-Pipeline CPU tradizionale (per singolo core):
-[ FU ] ──▶ [ DU ] ──▶ [ LD ] ──▶ [ EX ] ──▶ [ MEM ]
-
-Schema semplificato di uno Streaming Multiprocessor (SM):
-                         ┌──▶ [ EX ] (CUDA Core 0) ──┐
-[ FU ] ──▶ [ DU ] ──▶ [ LD ] ├──▶ [ EX ] (CUDA Core 1) ──┼──▶ [ MEM ]
-   ▲          ▲          └──▶ [ EX ] (CUDA Core k) ──┘       ▲
-   │          │                                              │
-   └──────────┴── Unità condivise all'interno dello SM ──────┘
+```
+┌─────────┐   ┌─────────┐   ┌─────────┐   ┌─────────────┐   ┌────────────┐
+│ FETCH   │──▶│ DECODE  │──▶│  LOAD   │──▶│  EXECUTE    │──▶│  STORE     │
+│ (istr.) │   │         │   │ (dati)  │   │  (SIMT,     │   │  (write    │
+└─────────┘   └─────────┘   └─────────┘   │   multicore)│   │   back)    │
+                                           └─────────────┘   └────────────┘
+        ▲                                   ▲
+        │                                   │
+        └──────────────┬────────────────────┘
+                       ▼
+              Stesse unità (fetch/decode/load/store)
+              → **collo di bottiglia front-end**
 ```
 
-> [!warning] Implicazione fondamentale sulla pipeline
-> Poiché **FU** e **DU** (e il **Program Counter**) sono **condivisi** tra gruppi di core nello stesso **SM** *(attenzione: non confondere SM con SMP, Symmetric Multiprocessor!)*, i core non possono eseguire flussi di istruzioni indipendenti: eseguono la **stessa istruzione** nello stesso ciclo su dati diversi (**SIMT / Lockstep**).
+> **Warning:** Fasi 1,2,3,5 (fetch, decode, load, store) sono **condivise** tra tutti i core di un *Streaming Multiprocessor (SM)*.  
+> → L'SMP può emettere **una sola istruzione per ciclo per warp** → **SIMT (Single Instruction Multiple Threads)**.  
+> → **Non** "un'operazione diversa per core" come in CPU MIMD.
 
-### Gerarchia interna di un chip GPU
-Una GPU è composta da **più SM integrati sullo stesso chip**, interconnessi a una **L2 Cache condivisa** e alla memoria **Global / DRAM**:
+---
 
-```text
+## Architettura interna: SM (Streaming Multiprocessor)
+
+```
 GPU Chip
 ┌─────────────────────────────────────────────────────────────┐
 │   SM_0       SM_1       SM_2      …      SM_N               │
