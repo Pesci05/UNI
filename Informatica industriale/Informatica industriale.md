@@ -46,7 +46,7 @@ aliases:
 
 ## 3. Calcolo Parallelo e Architetture
 
-- [ ] **Programmazione parallela**
+- [x] **Programmazione parallela**
   - Slide: [[07 - Parallel programming.pdf]]
   - Lab: [[Lab_RaspberryPi.pdf]]
   - Argomenti chiave: Parallel vs distributed computing, speed-up vs scale-up, leggi di Moore/Dennard, legge di Amdahl, modelli di threading e partitioning.
@@ -80,7 +80,7 @@ aliases:
 - [x] **Giorno 1 — FSM e Fondamenti**: [[Automi e macchine a stati finiti]]
 - [x] **Giorno 2 — Software Engineering**: [[Ingegneria software embedded]]
 - [x] **Giorno 3 — Automazione e PLC**: [[PLC e automazione industriale]]
-- [ ] **Giorno 4 — Parallelismo**: [[Programmazione parallela]]
+- [x] **Giorno 4 — Parallelismo**: [[Programmazione parallela]]
 - [ ] **Giorno 5 — GPU Computing**: [[GPGPU e calcolo su GPU]]
 - [ ] **Giorno 6 — Hardware Riconfigurabile ed Eterogeneo**: [[FPGA - Field Programmable Gate Arrays]]
 - [ ] **Giorno 7 — Concorrenza Base**: [[Concorrenza e sincronizzazione]] (Teoria e primitive)

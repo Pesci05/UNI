@@ -22,12 +22,12 @@ aliases:
 
 ## 1. Ottica geometrica
 
-- [ ] **Rifrazione e lenti sottili**
+- [x] **Rifrazione e lenti sottili**
   - Dispensa: [[IMAGE FORMATION#Rifrazione e lenti sottili]]
   - Appunti: [[Image Formation - Rifrazione e lenti sottili]]
   - Argomenti chiave: legge di Snell, superfici sferiche, lens maker equation, lunghezza focale, equazione delle lenti sottili, ingrandimento, zoom, messa a fuoco e maximum field angle.
 
-- [ ] **Apertura e profondità di campo**
+- [x] **Apertura e profondità di campo**
   - Dispensa: [[IMAGE FORMATION#Aperture]]
   - Appunti: [[Image Formation - Apertura e profondità di campo]]
   - Argomenti chiave: f-number e luminosità, depth of focus, depth of field, circle of confusion, diffrazione e Airy disk.

@@ -38,20 +38,7 @@
 
 ## Pipeline GPU (semplificata)
 
-```
-┌─────────┐   ┌─────────┐   ┌─────────┐   ┌─────────────┐   ┌────────────┐
-│ FETCH   │──▶│ DECODE  │──▶│  LOAD   │──▶│  EXECUTE    │──▶│  STORE     │
-│ (istr.) │   │         │   │ (dati)  │   │  (SIMT,     │   │  (write    │
-└─────────┘   └─────────┘   └─────────┘   │   multicore)│   │   back)    │
-                                           └─────────────┘   └────────────┘
-        ▲                                   ▲
-        │                                   │
-        └──────────────┬────────────────────┘
-                       ▼
-              Stesse unità (fetch/decode/load/store)
-              → **collo di bottiglia front-end**
-```
-
+![[Pasted image 20261227171725.png]]
 > **Warning:** Fasi 1,2,3,5 (fetch, decode, load, store) sono **condivise** tra tutti i core di un *Streaming Multiprocessor (SM)*.  
 > → L'SMP può emettere **una sola istruzione per ciclo per warp** → **SIMT (Single Instruction Multiple Threads)**.  
 > → **Non** "un'operazione diversa per core" come in CPU MIMD.

@@ -62,7 +62,7 @@ aliases:
   - Lab: [[IMAGE FORMATION]]
   - Argomenti chiave: Tipi di rumore (Salt & Pepper, Gaussiano, etc.), image restoration, filtri mediani/min/max.
 
-- [ ] **Edge Detection**
+- [x] **Edge Detection**
   - Slide: [[08 - Edge Detection]]
   - Lab: [[IMAGE FORMATION]]
   - Argomenti chiave: Derivate, gradiente, Sobel, pipeline di Canny (NMS, doppia soglia, isteresi).
@@ -98,7 +98,7 @@ aliases:
   - Lab: [[IMAGE FORMATION]], [[IMAGE FORMATION]]
 - [x] **Giorno 6-7**: Filtri e Rumore ([[05 - Filtri|Filtri]], [[06 - Rumore e Filtri Non Lineari|Rumore e Filtri Non Lineari]])
   - Lab: [[IMAGE FORMATION]], [[IMAGE FORMATION]]
-- [ ] **Giorno 8-9**: Rilevamento bordi ([[08 - Edge Detection|Edge Detection]])
+- [x] **Giorno 8-9**: Rilevamento bordi ([[08 - Edge Detection|Edge Detection]])
   - Lab: [[IMAGE FORMATION]], [[IMAGE FORMATION]]
 - [ ] **Giorno 10-11**: Gestione colore ([[09 - Il Colore|Il Colore]])
   - Lab: [[IMAGE FORMATION]]
